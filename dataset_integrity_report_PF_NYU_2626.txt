@@ -1,0 +1,457 @@
+# Dataset Integrity Report
+Dataset: PF Data for NYU 2.6.2026 - NYU_2626.csv
+Location: C:\Users\ariya\Week8_python_script_classes\PF Data for NYU 2.6.2026 - NYU_2626.csv
+Dimensions: 55815 rows x 5 columns
+Generated: 2026-02-18T14:14:30-05:00
+
+Legend:
+- OK: Passed (no issues detected)
+- FAIL: Issue detected that needs attention
+- WARN: Potential issue; review recommended
+- N/A: Not applicable for this dataset/config
+- NOT RUN: Placeholder section without a concrete check
+
+Status Summary:
+- NONE: 1
+- FAIL: 17
+- NOT_APPLICABLE: 8
+- NOT_RUN: 1
+- OK: 8
+- PENDING: 1
+- WARNING: 9
+
+Details:
+
+Dataset Integrity Report [dataset_integrity_report] - Status: FAIL
+Purpose: Aggregated view of structural, statistical, and logical diagnostics.
+
+  Structural Integrity [structural_integrity] - Status: FAIL
+  Purpose: Assess the dataset for format, structure, and technical completeness.
+
+    Data Entry Issues [data_entry_issues] - Status: FAIL
+    Purpose: Checks for problems introduced during manual or automated entry.
+    Metrics:
+      - Summary: One or more data-entry checks need attention.
+      - Insights: [Issue found: missing or placeholder values detected in 2 column(s) (2,098 cells, 0.75% of the dataset)., Issue found: 1632 row(s) missing at least one value., Issue found: duplicate rows detected (4385 rows, 7.86% of the dataset)., Issue found: duplicate values detected in identifier columns., Issue found: some columns mix data types or numeric-looking text.]
+      - Checks evaluated: [data_entry_issues.missing_data_patterns, data_entry_issues.incomplete_rows, data_entry_issues.duplicate_records, data_entry_issues.duplicate_identifiers, data_entry_issues.data_type_consistency, data_entry_issues.row_count_consistency]
+
+      Missing Data Patterns [data_entry_issues.missing_data_patterns] - Status: FAIL
+      Purpose: Are there any missing values (NaN, None, or placeholder tokens)?
+      Metrics:
+        - Summary: Issue found: missing or placeholder values detected in 2 column(s) (2,098 cells, 0.75% of the dataset).
+        - Placeholder tokens checked: [,  , NA, N/A, na, n/a, null, NULL ... (+11 more)]
+        - Metrics:
+          - column_breakdown:
+            - Zip code:
+              - missing_count: 1520
+              - missing_fraction_percent: 2.72%
+              - placeholder_count: 0
+            - State:
+              - missing_count: 578
+              - missing_fraction_percent: 1.04%
+              - placeholder_count: 0
+          - missing_fraction_of_dataset: 0.75%
+          - placeholder_examples:
+          - placeholder_missing_cells: 0
+          - standard_missing_cells: 2098
+          - total_missing_cells: 2098
+        - Insights: [Zip Code: 1520 missing (2.72%)., State: 578 missing (1.04%).]
+
+      Incomplete Rows [data_entry_issues.incomplete_rows] - Status: FAIL
+      Purpose: Are there records missing required values (even single fields)?
+      Metrics:
+        - Issue detected: Yes
+        - Summary: Issue found: 1632 row(s) missing at least one value.
+        - Total incomplete rows: 1632
+        - Sample incomplete rows: [{'index': 22, 'missing_fraction': 0.2, 'missing_fraction_percent': '20.00%', 'missing_columns': ['Zip Code']}, {'index': 76, 'missing_fraction': 0.4, 'missing_fraction_percent': '40.00%', 'missing_columns': ['Zip Code', 'State']}, {'index': 81, 'missing_fraction': 0.4, 'missing_fraction_percent': '40.00%', 'missing_columns': ['Zip Code', 'State']}, {'index': 82, 'missing_fraction': 0.4, 'missing_fraction_percent': '40.00%', 'missing_columns': ['Zip Code', 'State']}, {'index': 83, 'missing_fraction': 0.4, 'missing_fraction_percent': '40.00%', 'missing_columns': ['Zip Code', 'State']}, {'index': 84, 'missing_fraction': 0.4, 'missing_fraction_percent': '40.00%', 'missing_columns': ['Zip Code', 'State']}, {'index': 102, 'missing_fraction': 0.4, 'missing_fraction_percent': '40.00%', 'missing_columns': ['Zip Code', 'State']}, {'index': 336, 'missing_fraction': 0.4, 'missing_fraction_percent': '40.00%', 'missing_columns': ['Zip Code', 'State']} ... (+2 more)]
+        - Missing fraction threshold: 0.00%
+        - Placeholder sensitive: Yes
+        - Flagged row indices: [22, 76, 81, 82, 83, 84, 102, 336 ... (+1624 more)]
+        - Total columns evaluated: 5
+
+      Duplicate Records [data_entry_issues.duplicate_records] - Status: FAIL
+      Purpose: Are there complete duplicate rows in the dataset?
+      Metrics:
+        - Summary: Issue found: duplicate rows detected (4385 rows, 7.86% of the dataset).
+        - Metrics:
+          - duplicate_fraction_of_rows: 7.86%
+          - duplicate_row_count: 4385
+          - duplicate_row_samples: [{'Constituent ID': 102211173, 'Zip Code': '87110', 'State': 'New Mexico', 'Gift Amount': '$100.00 ', 'Gift Date': '3/6/2025'}, {'Constituent ID': 102211570, 'Zip Code': '94536', 'State': 'California', 'Gift Amount': '$100.00 ', 'Gift Date': '3/29/2024'}, {'Constituent ID': 102191494, 'Zip Code': '11552', 'State': 'New York', 'Gift Amount': '$2,500.00 ', 'Gift Date': '9/20/2023'}, {'Constituent ID': 101921901, 'Zip Code': '21776', 'State': 'Maryland', 'Gift Amount': '$250.00 ', 'Gift Date': '2/23/2024'}, {'Constituent ID': 101921906, 'Zip Code': '99615', 'State': 'Alaska', 'Gift Amount': '$100.00 ', 'Gift Date': '3/8/2023'}]
+          - example_duplicate_indices: [78, 96, 344, 435, 437, 590, 651, 781 ... (+2 more)]
+        - Insights: [Review the sample indices below; remove or reconcile repeated entries., Sample duplicate indices: 78, 96, 344, 435, 437, 590, 651, 781, 824, 927]
+
+      Duplicate Identifiers [data_entry_issues.duplicate_identifiers] - Status: FAIL
+      Purpose: Are identifier columns (and optional entity-time pairs) unique?
+      Metrics:
+        - Summary: Issue found: duplicate values detected in identifier columns.
+        - Insights: [Constituent ID: 31129 duplicate row(s) (55.77%)., Constituent ID x Gift Date: 7129 duplicate entity-time combination(s) (12.77%).]
+        - Metrics:
+          - identifier_columns_evaluated: [Constituent ID]
+          - identifier_duplicate_summary:
+            - Constituent id:
+              - duplicate_count: 31129
+              - duplicate_fraction_percent: 55.77%
+              - duplicate_values_sample:
+                - 100819941: 2756
+                - 101641375: 696
+                - 101584649: 459
+                - 101391846: 456
+                - 100527893: 262
+          - panel_duplicate_summary:
+            - Constituent id x gift date:
+              - duplicate_count: 7129
+              - duplicate_fraction_percent: 12.77%
+              - duplicate_pairs_sample:
+                - (100527893, '3/5/2024'): 36
+                - (100675414, '1/31/2025'): 35
+                - (101391846, '12/6/2023'): 35
+                - (101391846, '7/1/2025'): 27
+                - (101391846, '5/30/2025'): 26
+          - panel_time_columns_evaluated: [Gift Date]
+
+      Data Type Consistency [data_entry_issues.data_type_consistency] - Status: FAIL
+      Purpose: Does each column keep a consistent data type?
+      Metrics:
+        - Summary: Issue found: some columns mix data types or numeric-looking text.
+        - Metrics:
+          - inconsistent_columns:
+            - Zip code:
+              - detected_python_types: [str]
+              - example_values: [10024, 30067, 33178, 60525, 02110]
+              - non_numeric_strings: 88
+              - numeric_like_strings: 54207
+        - Insights: [Zip Code: examples ['10024', '30067', '33178', '60525', '02110']]
+
+      Row Count Consistency [data_entry_issues.row_count_consistency] - Status: N/A
+      Purpose: Does the number of rows match expectations from the data source?
+      Metrics:
+        - Summary: Skipped - no expected row count was provided, so nothing to compare against.
+        - Metrics:
+          - actual_row_count: 55815
+
+    Format and Encoding Issues [format_encoding_issues] - Status: FAIL
+    Purpose: Ensures data types, encodings, and formatting follow expectations.
+    Metrics:
+      - Summary: One or more format/encoding checks failed.
+      - Insights: [Issue found: string fields with leading or trailing whitespace detected., Issue found: numeric values stored as strings detected., Issue found: multiple column naming conventions detected.]
+      - Checks evaluated: [format_encoding_issues.mixed_case_inconsistency, format_encoding_issues.string_encoding_errors, format_encoding_issues.whitespace_contamination, format_encoding_issues.date_format_consistency, format_encoding_issues.numeric_stored_as_string, format_encoding_issues.column_naming_inconsistencies]
+
+      Mixed Case Inconsistency [format_encoding_issues.mixed_case_inconsistency] - Status: OK
+      Purpose: Are categorical values inconsistent in capitalization?
+      Metrics:
+        - Summary: Result: no capitalization inconsistencies detected.
+        - Metrics:
+          - inconsistent_columns:
+
+      String Encoding Errors [format_encoding_issues.string_encoding_errors] - Status: OK
+      Purpose: Are there any garbled or non-ASCII characters in text fields?
+      Metrics:
+        - Summary: Result: no encoding anomalies detected.
+        - Metrics:
+          - columns_with_encoding_flags:
+
+      Whitespace Contamination [format_encoding_issues.whitespace_contamination] - Status: FAIL
+      Purpose: Do string fields contain leading or trailing whitespace?
+      Metrics:
+        - Summary: Issue found: string fields with leading or trailing whitespace detected.
+        - Metrics:
+          - columns_with_whitespace:
+            - Zip code:
+              - contaminated_count: 5
+              - contaminated_fraction: 0.01%
+              - example_values: [KT22 , RG26 , BT80 , WC2A , BT80 ]
+            - Gift amount:
+              - contaminated_count: 55815
+              - contaminated_fraction: 100.00%
+              - example_values: [$2,500.00 , $250.00 , $100.00 , $100.00 , $100.00 ]
+
+      Date Format Consistency [format_encoding_issues.date_format_consistency] - Status: OK
+      Purpose: Are dates stored in a consistent, parseable format?
+      Metrics:
+        - Summary: Result: date-like fields are consistently formatted.
+        - Metrics:
+          - columns_with_inconsistent_dates:
+
+      Numeric Stored as String [format_encoding_issues.numeric_stored_as_string] - Status: FAIL
+      Purpose: Are numeric columns incorrectly stored as strings?
+      Metrics:
+        - Summary: Issue found: numeric values stored as strings detected.
+        - Metrics:
+          - numeric_like_columns:
+            - Zip code:
+              - non_numeric_examples: [EH6 6, M20 1, SY6 7, M20 1, M20 1]
+              - numeric_like_fraction: 99.84%
+
+      Column Naming Convention Inconsistencies [format_encoding_issues.column_naming_inconsistencies] - Status: FAIL
+      Purpose: Are column names consistent (e.g., customer_id vs customerID)?
+      Metrics:
+        - Summary: Issue found: multiple column naming conventions detected.
+        - Metrics:
+          - column_styles:
+            - Constituent id: contains spaces
+            - Zip code: contains spaces
+            - State: PascalCase
+            - Gift amount: contains spaces
+            - Gift date: contains spaces
+          - detected_styles: [PascalCase, contains spaces]
+
+    Panel Structure Issues [panel_structure_issues] - Status: PENDING
+    Purpose: Validates entity-time structure for longitudinal datasets.
+    Metrics:
+      - Summary: Not evaluated yet. Future checks will ensure entity/time keys are defined and that the panel has no duplicate or missing periods.
+
+  Statistical Integrity [statistical_integrity] - Status: FAIL
+  Purpose: Evaluate distributional properties and analytical quality metrics.
+
+    Distribution & Variance Issues [distribution_variance_issues] - Status: WARN
+    Purpose: Skewness, kurtosis, zero-inflation, variance/CV, and panel variation ratios.
+    Metrics:
+      - Checks run: [distribution_variance_issues.skewness, distribution_variance_issues.kurtosis, distribution_variance_issues.zero_inflation, distribution_variance_issues.variance_cv, distribution_variance_issues.within_between_variation]
+
+      Skewness [distribution_variance_issues.skewness] - Status: WARN
+      Purpose: Skewness coefficient per numeric column.
+      Metrics:
+        - Issue detected: Yes
+        - Flagged columns:
+          - Constituent ID: 223.2
+        - All skewness:
+          - Constituent ID: 223.2
+        - Skew threshold: 2
+
+      Kurtosis [distribution_variance_issues.kurtosis] - Status: WARN
+      Purpose: Excess kurtosis (heavy/light tails) per numeric column.
+      Metrics:
+        - Issue detected: Yes
+        - Flagged columns:
+          - Constituent ID: 5.166e+04
+        - All kurtosis:
+          - Constituent ID: 5.166e+04
+        - Kurtosis threshold: 7
+
+      Zero-Inflation [distribution_variance_issues.zero_inflation] - Status: OK
+      Purpose: Proportion of zeros for count-like variables.
+      Metrics:
+        - Issue detected: No
+        - Flagged columns:
+        - Zero fractions:
+          - Constituent ID: 0
+        - Zero inflation threshold: 0.5
+
+      Variance and Coefficient of Variation [distribution_variance_issues.variance_cv] - Status: WARN
+      Purpose: Assess sufficiency of variation via variance and CV.
+      Metrics:
+        - Issue detected: Yes
+        - Note: Variance/std. values are per-column sample statistics (ddof=1); CV is std/mean.
+        - Low variation columns:
+          - Constituent ID:
+            - Variance: 1.522e+13
+            - Cv: 0.03833
+            - Mean: 1.018e+08
+        - High variation columns:
+        - All metrics:
+          - Constituent ID:
+            - Variance: 1.522e+13
+            - Std: 3.902e+06
+            - Mean: 1.018e+08
+            - Cv: 0.03833
+        - Low cv threshold: 0.05
+        - High cv threshold: 5
+
+      Within vs. Between Variation [distribution_variance_issues.within_between_variation] - Status: WARN
+      Purpose: Ratio of within-entity to between-entity variation (first identifier column).
+      Metrics:
+        - Issue detected: Yes
+        - Ratios within over between:
+          - Constituent ID: 0
+        - Components:
+          - Constituent ID:
+            - Within variance: 0
+            - Between variance: 2.455e+13
+        - Identifier column: Constituent ID
+        - Flagged extremes:
+          - Constituent ID: 0
+
+    Basic Validity Mirrors [basic_validity_mirrors] - Status: FAIL
+    Purpose: Mirror key structural checks: mixed types, duplicate rows, duplicate IDs.
+    Metrics:
+      - Checks run: [basic_validity_mirrors.mixed_types, basic_validity_mirrors.duplicate_rows, basic_validity_mirrors.duplicate_identifiers]
+
+      Mixed Type Columns [basic_validity_mirrors.mixed_types] - Status: FAIL
+      Purpose: Columns that mix python types or contain numeric-looking text among non-numeric values.
+      Metrics:
+        - Issue detected: Yes
+        - Columns:
+          - Zip Code:
+            - Detected python types: [str]
+            - Numeric like strings: 54207
+            - Example values: [10024, 30067, 33178, 60525, 02110, 14626, 92610, 60611 ... (+17 more)]
+
+      Duplicate Rows [basic_validity_mirrors.duplicate_rows] - Status: FAIL
+      Purpose: Detect exact duplicate rows in the dataset.
+      Metrics:
+        - Issue detected: Yes
+        - Duplicate row count: 4385
+        - Example duplicate indices: [78, 96, 344, 435, 437, 590, 651, 781 ... (+17 more)]
+
+      Duplicate Identifiers [basic_validity_mirrors.duplicate_identifiers] - Status: FAIL
+      Purpose: Detect duplicates in identifier-like columns.
+      Metrics:
+        - Issue detected: Yes
+        - Identifier columns evaluated: [Constituent ID]
+        - Duplicate summary:
+          - Constituent ID:
+            - Duplicate value examples: [102210610, 102210657, 102210673, 102210693, 102210697, 102210748, 102210757, 102210758 ... (+17 more)]
+            - Duplicate count: 31129
+
+    Value Range & Indicator Validity [value_range_validity_issues] - Status: OK
+    Purpose: Binary validity, unit-interval bounds, and excessive zeros (general).
+    Metrics:
+      - Checks run: [value_range_validity_issues.binary_validity, value_range_validity_issues.unit_interval_bounds, value_range_validity_issues.excessive_zeros_simple, value_range_validity_issues.semantic_bounds]
+
+      Binary/Indicator Validity [value_range_validity_issues.binary_validity] - Status: OK
+      Purpose: Detect columns that behave like indicators and flag values outside {0,1}.
+      Metrics:
+        - Issue detected: No
+        - Indicator candidates:
+        - Invalid binary columns:
+        - Detection min fraction: 60.00%
+
+      Unit Interval Bounds [value_range_validity_issues.unit_interval_bounds] - Status: N/A
+      Purpose: Columns mostly in [0,1]: flag values outside the unit interval.
+      Metrics:
+        - Issue detected: No
+        - Evaluated columns: []
+        - Flagged fail:
+        - Flagged warn:
+        - Warn threshold fraction outside: 0.50%
+        - Fail threshold fraction outside: 2.00%
+        - Detection min fraction in unit: 90.00%
+
+      Excessive Zeros (Simple) [value_range_validity_issues.excessive_zeros_simple] - Status: OK
+      Purpose: Flag variables with large proportions of exact zeros using percentile heuristics (warn-only).
+      Metrics:
+        - Issue detected: No
+        - Zero fractions:
+          - Constituent ID: 0
+          - Zip Code: 0.0001476
+        - Zero percentiles:
+          - Constituent ID:
+            - P30: 1.016e+08
+            - P50: 1.021e+08
+          - Zip Code:
+            - P30: 2.808e+04
+            - P50: 4.424e+04
+        - Warned columns:
+        - Failed columns:
+        - Skipped as indicator: []
+        - Warn percentile: 30
+        - Fail percentile: 50
+        - Zero percentile tolerance: 1e-08
+        - Numeric string min fraction for zero check: 40.00%
+        - Warn threshold fraction: 30.00%
+        - Fail threshold fraction: 50.00%
+
+      Semantic Bounds [value_range_validity_issues.semantic_bounds] - Status: OK
+      Purpose: Detect values that violate inferred non-negative behavior or explicit bounds.
+      Metrics:
+        - Issue detected: No
+        - Evaluated columns:
+          - Constituent ID:
+            - Lower bound: 0
+            - Upper bound: None
+            - Source: auto_non_negative
+        - Flagged fail:
+        - Flagged warn:
+        - Non negative detection min fraction: 95.00%
+        - Fail fraction threshold: 0.00%
+
+    Correlation & Multicollinearity Issues [correlation_multicollinearity_issues] - Status: UNKNOWN
+    Purpose: Pairwise correlation (Pearson/Spearman), perfect correlations, and VIF.
+    Metrics:
+      - Checks run: [correlation_multicollinearity_issues.pairwise_correlation, correlation_multicollinearity_issues.perfect_correlation, correlation_multicollinearity_issues.vif]
+
+      Pairwise Correlation [correlation_multicollinearity_issues.pairwise_correlation] - Status: N/A
+      Purpose: Fewer than two numeric columns available.
+      Metrics:
+        - Numeric columns: [Constituent ID]
+
+      Perfect Correlation [correlation_multicollinearity_issues.perfect_correlation] - Status: N/A
+      Purpose: Fewer than two numeric columns available.
+      Metrics:
+        - Numeric columns: [Constituent ID]
+
+      Multicollinearity (VIF) [correlation_multicollinearity_issues.vif] - Status: N/A
+      Purpose: Fewer than two numeric columns available.
+      Metrics:
+        - Numeric columns: [Constituent ID]
+
+    Outliers & Extremes [outliers_extremes_issues] - Status: WARN
+    Purpose: Univariate (Z/IQR) and multivariate (Mahalanobis) outliers; leverage; Cook's/DFFITS/DFBETAS when target present.
+    Metrics:
+      - Checks run: [outliers_extremes_issues.univariate_outliers, outliers_extremes_issues.multivariate_outliers, outliers_extremes_issues.influential_observations]
+
+      Univariate Outliers [outliers_extremes_issues.univariate_outliers] - Status: WARN
+      Purpose: Extreme values per variable via Z-scores and IQR fences.
+      Metrics:
+        - Issue detected: Yes
+        - Summary by column:
+          - Constituent ID:
+            - Zscore threshold: 3
+            - Iqr factor: 1.5
+            - Count: 841
+            - Fraction: 1.51%
+            - Example indices: [8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199 ... (+17 more)]
+            - Example values: [100259361, 100259361, 100259361, 100259361, 100259361, 100259361, 100259361, 100259361 ... (+17 more)]
+        - Total flagged: 841
+        - Numeric columns evaluated: [Constituent ID]
+
+      Multivariate Outliers [outliers_extremes_issues.multivariate_outliers] - Status: N/A
+      Purpose: Need at least two numeric columns to compute Mahalanobis distance.
+      Metrics:
+        - Numeric columns: [Constituent ID]
+
+      Influential Observations [outliers_extremes_issues.influential_observations] - Status: N/A
+      Purpose: Need at least two numeric columns to compute leverage.
+      Metrics:
+        - Numeric columns: [Constituent ID]
+
+    Normality & Homoscedasticity Issues [normality_isssues] - Status: WARN
+    Purpose: Normality (KS, Q–Q fit) per variable; residual normality; Breusch–Pagan and White tests for homoscedasticity.
+    Metrics:
+      - Checks run: [normality_isssues.variable_normality, normality_isssues.residual_normality_homoscedasticity]
+
+      Variable Normality [normality_isssues.variable_normality] - Status: WARN
+      Purpose: KS against estimated Normal and Q–Q fit (R^2) per numeric column.
+      Metrics:
+        - Issue detected: Yes
+        - Note: KS uses 1.36/sqrt(n) as a heuristic critical value (parameters estimated).
+        - Flagged columns:
+          - Constituent ID:
+            - N: 55815
+            - Mean: 1.018e+08
+            - Std: 3.902e+06
+            - Ks statistic: 0.4287
+            - Ks critical 0 05: 0.005757
+            - Ks reject h0 normal: Yes
+            - Qq r2: 0.02864
+        - All metrics:
+          - Constituent ID:
+            - N: 55815
+            - Mean: 1.018e+08
+            - Std: 3.902e+06
+            - Ks statistic: 0.4287
+            - Ks critical 0 05: 0.005757
+            - Ks reject h0 normal: Yes
+            - Qq r2: 0.02864
+        - Alpha: 0.05
+
+      Residual Normality & Homoscedasticity [normality_isssues.residual_normality_homoscedasticity] - Status: N/A
+      Purpose: Target column not provided. Set context.computed_statistics['target_column'] to enable residual-based tests.
+      Metrics:
+        - Numeric columns: [Constituent ID]
+        - Target column: None
+
+  Logical Integrity [logical_integrity] - Status: NOT RUN
+  Purpose: Validate domain rules, value ranges, and business logic constraints.
+  Metrics:
+    - Note: Logical checks to be defined.

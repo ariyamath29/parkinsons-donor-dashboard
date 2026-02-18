@@ -1,0 +1,1672 @@
+# Dataset Integrity Report
+Dataset: ACSST5Y2024.S1901-Data.csv
+Location: C:\Users\ariya\Week8_python_script_classes\ACSST5Y2024.S1901-Data.csv
+Dimensions: 33773 rows x 131 columns
+Generated: 2026-02-18T15:37:49-05:00
+
+Legend:
+- OK: Passed (no issues detected)
+- FAIL: Issue detected that needs attention
+- WARN: Potential issue; review recommended
+- N/A: Not applicable for this dataset/config
+- NOT RUN: Placeholder section without a concrete check
+
+Status Summary:
+- NONE: 1
+- FAIL: 12
+- NOT_APPLICABLE: 9
+- NOT_RUN: 1
+- OK: 19
+- PENDING: 1
+- WARNING: 2
+
+Details:
+
+Dataset Integrity Report [dataset_integrity_report] - Status: FAIL
+Purpose: Aggregated view of structural, statistical, and logical diagnostics.
+
+  Structural Integrity [structural_integrity] - Status: FAIL
+  Purpose: Assess the dataset for format, structure, and technical completeness.
+
+    Data Entry Issues [data_entry_issues] - Status: FAIL
+    Purpose: Checks for problems introduced during manual or automated entry.
+    Metrics:
+      - Summary: One or more data-entry checks need attention.
+      - Insights: [Issue found: missing or placeholder values detected in 52 column(s) (114,356 cells, 2.58% of the dataset)., Issue found: 33773 row(s) missing at least one value., Issue found: some columns mix data types or numeric-looking text.]
+      - Checks evaluated: [data_entry_issues.missing_data_patterns, data_entry_issues.incomplete_rows, data_entry_issues.duplicate_records, data_entry_issues.duplicate_identifiers, data_entry_issues.data_type_consistency, data_entry_issues.row_count_consistency]
+
+      Missing Data Patterns [data_entry_issues.missing_data_patterns] - Status: FAIL
+      Purpose: Are there any missing values (NaN, None, or placeholder tokens)?
+      Metrics:
+        - Summary: Issue found: missing or placeholder values detected in 52 column(s) (114,356 cells, 2.58% of the dataset).
+        - Placeholder tokens checked: [,  , NA, N/A, na, n/a, null, NULL ... (+11 more)]
+        - Metrics:
+          - column_breakdown:
+            - S1901 c01 002e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 003e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 004e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 005e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 006e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 007e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 008e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 009e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 010e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 011e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c01 012e:
+              - missing_count: 3225
+              - missing_fraction_percent: 9.55%
+              - placeholder_count: 3225
+            - S1901 c01 013e:
+              - missing_count: 968
+              - missing_fraction_percent: 2.87%
+              - placeholder_count: 968
+            - S1901 c01 014e:
+              - missing_count: 953
+              - missing_fraction_percent: 2.82%
+              - placeholder_count: 953
+            - S1901 c02 002e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 003e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 004e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 005e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 006e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 007e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 008e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 009e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 010e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 011e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c02 012e:
+              - missing_count: 3722
+              - missing_fraction_percent: 11.02%
+              - placeholder_count: 3722
+            - S1901 c02 013e:
+              - missing_count: 1272
+              - missing_fraction_percent: 3.77%
+              - placeholder_count: 1272
+            - S1901 c02 015e:
+              - missing_count: 1264
+              - missing_fraction_percent: 3.74%
+              - placeholder_count: 1264
+            - S1901 c03 002e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 003e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 004e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 005e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 006e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 007e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 008e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 009e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 010e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 011e:
+              - missing_count: 1452
+              - missing_fraction_percent: 4.30%
+              - placeholder_count: 1452
+            - S1901 c03 012e:
+              - missing_count: 4032
+              - missing_fraction_percent: 11.94%
+              - placeholder_count: 4032
+            - S1901 c03 013e:
+              - missing_count: 1272
+              - missing_fraction_percent: 3.77%
+              - placeholder_count: 1272
+            - S1901 c04 002e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 003e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 004e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 005e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 006e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 007e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 008e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 009e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 010e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 011e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - S1901 c04 012e:
+              - missing_count: 6429
+              - missing_fraction_percent: 19.04%
+              - placeholder_count: 6429
+            - S1901 c04 013e:
+              - missing_count: 1759
+              - missing_fraction_percent: 5.21%
+              - placeholder_count: 1759
+            - S1901 c04 016e:
+              - missing_count: 1727
+              - missing_fraction_percent: 5.11%
+              - placeholder_count: 1727
+            - Unnamed: 130:
+              - missing_count: 33773
+              - missing_fraction_percent: 100.00%
+              - placeholder_count: 0
+          - missing_fraction_of_dataset: 2.58%
+          - placeholder_examples:
+            - S1901 c01 002e: [-]
+            - S1901 c01 003e: [-]
+            - S1901 c01 004e: [-]
+            - S1901 c01 005e: [-]
+            - S1901 c01 006e: [-]
+            - S1901 c01 007e: [-]
+            - S1901 c01 008e: [-]
+            - S1901 c01 009e: [-]
+            - S1901 c01 010e: [-]
+            - S1901 c01 011e: [-]
+            - S1901 c01 012e: [-]
+            - S1901 c01 013e: [-]
+            - S1901 c01 014e: [-]
+            - S1901 c02 002e: [-]
+            - S1901 c02 003e: [-]
+            - S1901 c02 004e: [-]
+            - S1901 c02 005e: [-]
+            - S1901 c02 006e: [-]
+            - S1901 c02 007e: [-]
+            - S1901 c02 008e: [-]
+            - S1901 c02 009e: [-]
+            - S1901 c02 010e: [-]
+            - S1901 c02 011e: [-]
+            - S1901 c02 012e: [-]
+            - S1901 c02 013e: [-]
+            - S1901 c02 015e: [-]
+            - S1901 c03 002e: [-]
+            - S1901 c03 003e: [-]
+            - S1901 c03 004e: [-]
+            - S1901 c03 005e: [-]
+            - S1901 c03 006e: [-]
+            - S1901 c03 007e: [-]
+            - S1901 c03 008e: [-]
+            - S1901 c03 009e: [-]
+            - S1901 c03 010e: [-]
+            - S1901 c03 011e: [-]
+            - S1901 c03 012e: [-]
+            - S1901 c03 013e: [-]
+            - S1901 c04 002e: [-]
+            - S1901 c04 003e: [-]
+            - S1901 c04 004e: [-]
+            - S1901 c04 005e: [-]
+            - S1901 c04 006e: [-]
+            - S1901 c04 007e: [-]
+            - S1901 c04 008e: [-]
+            - S1901 c04 009e: [-]
+            - S1901 c04 010e: [-]
+            - S1901 c04 011e: [-]
+            - S1901 c04 012e: [-]
+            - S1901 c04 013e: [-]
+            - S1901 c04 016e: [-]
+          - placeholder_missing_cells: 80583
+          - standard_missing_cells: 33773
+          - total_missing_cells: 114356
+        - Insights: [Unnamed: 130: 33773 missing (100.00%)., S1901_C04_012E: 6429 missing (19.04%)., S1901_C03_012E: 4032 missing (11.94%)., Additional columns also contain missing values.]
+
+      Incomplete Rows [data_entry_issues.incomplete_rows] - Status: FAIL
+      Purpose: Are there records missing required values (even single fields)?
+      Metrics:
+        - Issue detected: Yes
+        - Summary: Issue found: 33773 row(s) missing at least one value.
+        - Total incomplete rows: 33773
+        - Sample incomplete rows: [{'index': 0, 'missing_fraction': 0.007633587786259542, 'missing_fraction_percent': '0.76%', 'missing_columns': ['Unnamed: 130']}, {'index': 1, 'missing_fraction': 0.007633587786259542, 'missing_fraction_percent': '0.76%', 'missing_columns': ['Unnamed: 130']}, {'index': 2, 'missing_fraction': 0.007633587786259542, 'missing_fraction_percent': '0.76%', 'missing_columns': ['Unnamed: 130']}, {'index': 3, 'missing_fraction': 0.007633587786259542, 'missing_fraction_percent': '0.76%', 'missing_columns': ['Unnamed: 130']}, {'index': 4, 'missing_fraction': 0.007633587786259542, 'missing_fraction_percent': '0.76%', 'missing_columns': ['Unnamed: 130']}, {'index': 5, 'missing_fraction': 0.007633587786259542, 'missing_fraction_percent': '0.76%', 'missing_columns': ['Unnamed: 130']}, {'index': 6, 'missing_fraction': 0.015267175572519083, 'missing_fraction_percent': '1.53%', 'missing_columns': ['S1901_C03_012E', 'Unnamed: 130']}, {'index': 7, 'missing_fraction': 0.007633587786259542, 'missing_fraction_percent': '0.76%', 'missing_columns': ['Unnamed: 130']} ... (+2 more)]
+        - Missing fraction threshold: 0.00%
+        - Placeholder sensitive: Yes
+        - Flagged row indices: [0, 1, 2, 3, 4, 5, 6, 7 ... (+33765 more)]
+        - Total columns evaluated: 131
+
+      Duplicate Records [data_entry_issues.duplicate_records] - Status: OK
+      Purpose: Are there complete duplicate rows in the dataset?
+      Metrics:
+        - Summary: Result: no duplicate rows detected.
+        - Metrics:
+          - duplicate_fraction_of_rows: 0.00%
+          - duplicate_row_count: 0
+          - duplicate_row_samples: []
+          - example_duplicate_indices: []
+
+      Duplicate Identifiers [data_entry_issues.duplicate_identifiers] - Status: OK
+      Purpose: Are identifier columns (and optional entity-time pairs) unique?
+      Metrics:
+        - Summary: Result: identifier and panel keys are unique.
+        - Metrics:
+          - identifier_columns_evaluated: [GEO_ID]
+          - identifier_duplicate_summary:
+          - panel_duplicate_summary:
+          - panel_time_columns_evaluated: []
+
+      Data Type Consistency [data_entry_issues.data_type_consistency] - Status: FAIL
+      Purpose: Does each column keep a consistent data type?
+      Metrics:
+        - Summary: Issue found: some columns mix data types or numeric-looking text.
+        - Metrics:
+          - inconsistent_columns:
+            - S1901 c01 001e:
+              - detected_python_types: [int, str]
+              - example_values: [Estimate!!Households!!Total, 5768, 12954, 20131, 1860]
+            - S1901 c01 001m:
+              - detected_python_types: [int, str]
+              - example_values: [Margin of Error!!Households!!Total, 303, 592, 780, 182]
+            - S1901 c01 002e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!Less than $10,000, 24.7, 21.9, 26.7, 23.0]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 002m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!Less than $10,000, 3.8, 2.9, 2.2, 5.2]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 003e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$10,000 to $14,999, 13.7, 12.3, 11.5, 15.2]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 003m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$10,000 to $14,999, 2.6, 2.2, 1.9, 6.3]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 004e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$15,000 to $24,999, 26.1, 21.9, 17.9, 21.5]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 004m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$15,000 to $24,999, 3.2, 3.1, 1.8, 7.3]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 005e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$25,000 to $34,999, 13.7, 15.2, 10.2, 17.4]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 005m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$25,000 to $34,999, 3.2, 2.4, 1.6, 6.0]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 006e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$35,000 to $49,999, 13.4, 12.8, 11.5, 10.9]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 006m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$35,000 to $49,999, 3.2, 2.2, 1.7, 4.3]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 007e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$50,000 to $74,999, 5.5, 7.5, 10.2, 6.0]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 007m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$50,000 to $74,999, 1.6, 1.5, 1.6, 3.7]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 008e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$75,000 to $99,999, 1.3, 4.7, 5.0, 5.8]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 008m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$75,000 to $99,999, 1.0, 1.5, 1.1, 3.0]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 009e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$100,000 to $149,999, 1.2, 1.3, 4.0, 0.0]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 009m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$100,000 to $149,999, 0.9, 0.8, 1.1, 2.9]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 010e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$150,000 to $199,999, 0.0, 1.6, 2.2, 0.3]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 010m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$150,000 to $199,999, 0.9, 1.0, 0.7, 0.5]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 011e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Total!!$200,000 or more, 0.3, 0.7, 0.9, 0.0]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 011m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Total!!$200,000 or more, 0.5, 0.6, 0.4, 2.9]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c01 012e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Median income (dollars), 19454, 21420, 20933, 20992]
+              - non_numeric_strings: 3359
+              - numeric_like_strings: 30414
+            - S1901 c01 012m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Median income (dollars), 1546, 1811, 1650, 3212]
+              - non_numeric_strings: 3359
+              - numeric_like_strings: 30414
+            - S1901 c01 013e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!Mean income (dollars), 24344, 31422, 35288, 26233]
+              - non_numeric_strings: 1863
+              - numeric_like_strings: 31910
+            - S1901 c01 013m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Households!!Mean income (dollars), 2073, 2445, 2326, 3041]
+              - non_numeric_strings: 1863
+              - numeric_like_strings: 31910
+            - S1901 c01 014e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Households!!PERCENT ALLOCATED!!Household income in the past 12 months, 15.3, 21.3, 44.1, 15.6]
+              - non_numeric_strings: 954
+              - numeric_like_strings: 32819
+            - S1901 c02 001e:
+              - detected_python_types: [int, str]
+              - example_values: [Estimate!!Families!!Total, 3784, 8225, 12710, 1181]
+            - S1901 c02 001m:
+              - detected_python_types: [int, str]
+              - example_values: [Margin of Error!!Families!!Total, 320, 607, 771, 183]
+            - S1901 c02 002e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!Less than $10,000, 17.6, 13.2, 21.0, 21.7]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 002m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!Less than $10,000, 4.0, 3.1, 3.0, 6.8]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 003e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$10,000 to $14,999, 14.1, 11.5, 8.1, 12.4]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 003m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$10,000 to $14,999, 3.5, 2.7, 1.9, 6.9]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 004e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$15,000 to $24,999, 28.2, 21.4, 15.1, 17.8]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 004m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$15,000 to $24,999, 4.0, 3.2, 2.3, 7.1]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 005e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$25,000 to $34,999, 15.1, 17.8, 11.7, 18.1]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 005m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$25,000 to $34,999, 3.4, 3.0, 2.3, 7.5]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 006e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$35,000 to $49,999, 16.1, 15.6, 13.9, 12.0]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 006m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$35,000 to $49,999, 4.3, 2.5, 2.3, 5.2]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 007e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$50,000 to $74,999, 5.7, 9.1, 13.3, 8.4]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 007m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$50,000 to $74,999, 2.3, 2.2, 2.1, 5.4]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 008e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$75,000 to $99,999, 1.3, 6.2, 7.0, 9.1]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 008m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$75,000 to $99,999, 1.3, 2.2, 1.6, 4.5]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 009e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$100,000 to $149,999, 1.3, 1.9, 5.6, 0.0]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 009m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$100,000 to $149,999, 1.1, 1.3, 1.5, 4.5]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 010e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$150,000 to $199,999, 0.0, 2.1, 3.1, 0.4]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 010m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$150,000 to $199,999, 1.4, 1.4, 1.1, 0.8]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 011e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Total!!$200,000 or more, 0.5, 1.1, 1.2, 0.0]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 011m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Total!!$200,000 or more, 0.7, 0.9, 0.6, 4.5]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c02 012e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Median income (dollars), 20689, 26963, 30430, 24121]
+              - non_numeric_strings: 4040
+              - numeric_like_strings: 29733
+            - S1901 c02 012m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Median income (dollars), 1425, 1978, 2447, 4202]
+              - non_numeric_strings: 4040
+              - numeric_like_strings: 29733
+            - S1901 c02 013e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!Mean income (dollars), 26636, 37738, 43926, 30494]
+              - non_numeric_strings: 2445
+              - numeric_like_strings: 31328
+            - S1901 c02 013m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Families!!Mean income (dollars), 2742, 4047, 3545, 4378]
+              - non_numeric_strings: 2445
+              - numeric_like_strings: 31328
+            - S1901 c02 015e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Families!!PERCENT ALLOCATED!!Family income in the past 12 months, 16.0, 22.4, 49.4, 20.4]
+              - non_numeric_strings: 1265
+              - numeric_like_strings: 32508
+            - S1901 c03 001e:
+              - detected_python_types: [int, str]
+              - example_values: [Estimate!!Married-couple families!!Total, 2242, 5327, 7068, 650]
+            - S1901 c03 001m:
+              - detected_python_types: [int, str]
+              - example_values: [Margin of Error!!Married-couple families!!Total, 243, 431, 625, 133]
+            - S1901 c03 002e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!Less than $10,000, 10.6, 8.4, 9.5, 17.5]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 002m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!Less than $10,000, 4.9, 3.3, 2.5, 8.1]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 003e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$10,000 to $14,999, 13.8, 10.6, 7.8, 12.6]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 003m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$10,000 to $14,999, 4.4, 3.3, 2.4, 9.5]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 004e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$15,000 to $24,999, 33.4, 22.8, 14.0, 12.6]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 004m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$15,000 to $24,999, 6.2, 4.4, 2.9, 9.0]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 005e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$25,000 to $34,999, 15.1, 16.4, 12.4, 17.2]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 005m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$25,000 to $34,999, 5.1, 4.2, 2.9, 9.1]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 006e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$35,000 to $49,999, 16.5, 16.1, 16.5, 15.4]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 006m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$35,000 to $49,999, 5.6, 3.6, 3.3, 9.2]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 007e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$50,000 to $74,999, 6.4, 11.4, 14.9, 15.2]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 007m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$50,000 to $74,999, 3.3, 3.3, 3.1, 9.2]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 008e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$75,000 to $99,999, 2.2, 6.8, 9.4, 9.4]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 008m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$75,000 to $99,999, 2.1, 3.0, 2.5, 7.3]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 009e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$100,000 to $149,999, 1.3, 2.6, 9.0, 0.0]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 009m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$100,000 to $149,999, 1.2, 1.8, 2.5, 8.1]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 010e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$150,000 to $199,999, 0.0, 3.3, 4.8, 0.0]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 010m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$150,000 to $199,999, 2.4, 2.1, 1.8, 8.1]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 011e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Total!!$200,000 or more, 0.8, 1.7, 1.7, 0.0]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 011m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Total!!$200,000 or more, 1.2, 1.4, 1.0, 8.1]
+              - non_numeric_strings: 1453
+              - numeric_like_strings: 32320
+            - S1901 c03 012e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Median income (dollars), 21715, 28903, 40381, 28929]
+              - non_numeric_strings: 4491
+              - numeric_like_strings: 29282
+            - S1901 c03 012m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Median income (dollars), 2534, 2806, 3057, 9544]
+              - non_numeric_strings: 4491
+              - numeric_like_strings: 29282
+            - S1901 c03 013e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Married-couple families!!Mean income (dollars), N, N, N, N]
+              - non_numeric_strings: 33392
+              - numeric_like_strings: 381
+            - S1901 c03 013m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Married-couple families!!Mean income (dollars), N, N, N, N]
+              - non_numeric_strings: 33392
+              - numeric_like_strings: 381
+            - S1901 c04 001e:
+              - detected_python_types: [int, str]
+              - example_values: [Estimate!!Nonfamily households!!Total, 1984, 4729, 7421, 679]
+            - S1901 c04 001m:
+              - detected_python_types: [int, str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total, 278, 472, 521, 136]
+            - S1901 c04 002e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!Less than $10,000, 43.4, 38.8, 39.7, 25.3]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 002m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!Less than $10,000, 7.3, 5.5, 4.0, 10.3]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 003e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$10,000 to $14,999, 16.2, 15.4, 16.0, 21.6]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 003m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$10,000 to $14,999, 5.0, 4.2, 3.2, 12.4]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 004e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$15,000 to $24,999, 18.8, 22.5, 23.8, 28.7]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 004m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$15,000 to $24,999, 5.8, 5.4, 3.0, 12.2]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 005e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$25,000 to $34,999, 9.3, 10.9, 7.9, 15.5]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 005m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$25,000 to $34,999, 5.1, 2.9, 2.3, 9.8]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 006e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$35,000 to $49,999, 5.2, 8.6, 5.8, 6.9]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 006m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$35,000 to $49,999, 3.7, 3.8, 1.5, 6.5]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 007e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$50,000 to $74,999, 4.6, 1.3, 3.9, 1.9]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 007m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$50,000 to $74,999, 3.0, 1.3, 1.6, 3.0]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 008e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$75,000 to $99,999, 1.3, 2.1, 1.0, 0.0]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 008m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$75,000 to $99,999, 2.0, 2.1, 0.8, 7.8]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 009e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$100,000 to $149,999, 1.1, 0.4, 1.3, 0.0]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 009m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$100,000 to $149,999, 1.4, 0.7, 1.3, 7.8]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 010e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$150,000 to $199,999, 0.0, 0.0, 0.5, 0.0]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 010m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$150,000 to $199,999, 2.7, 1.2, 0.6, 7.8]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 011e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Total!!$200,000 or more, 0.0, 0.0, 0.2, 0.0]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 011m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Total!!$200,000 or more, 2.7, 1.2, 0.3, 7.8]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+            - S1901 c04 012e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Median income (dollars), 12526, 13228, 12985, 15949]
+              - non_numeric_strings: 6524
+              - numeric_like_strings: 27249
+            - S1901 c04 012m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Median income (dollars), 2335, 2275, 1341, 4672]
+              - non_numeric_strings: 6524
+              - numeric_like_strings: 27249
+            - S1901 c04 013e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!Mean income (dollars), 17906, 17998, 18552, 18021]
+              - non_numeric_strings: 3728
+              - numeric_like_strings: 30045
+            - S1901 c04 013m:
+              - detected_python_types: [str]
+              - example_values: [Margin of Error!!Nonfamily households!!Mean income (dollars), 2962, 2238, 2270, 3376]
+              - non_numeric_strings: 3728
+              - numeric_like_strings: 30045
+            - S1901 c04 016e:
+              - detected_python_types: [str]
+              - example_values: [Estimate!!Nonfamily households!!PERCENT ALLOCATED!!Nonfamily income in the past 12 months, 13.8, 19.5, 34.3, 7.2]
+              - non_numeric_strings: 1728
+              - numeric_like_strings: 32045
+        - Insights: [S1901_C01_001E: examples ['Estimate!!Households!!Total', '5768', '12954', '20131', '1860'], S1901_C01_001M: examples ['Margin of Error!!Households!!Total', '303', '592', '780', '182'], S1901_C01_002E: examples ['Estimate!!Households!!Total!!Less than $10,000', '24.7', '21.9', '26.7', '23.0']]
+
+      Row Count Consistency [data_entry_issues.row_count_consistency] - Status: N/A
+      Purpose: Does the number of rows match expectations from the data source?
+      Metrics:
+        - Summary: Skipped - no expected row count was provided, so nothing to compare against.
+        - Metrics:
+          - actual_row_count: 33773
+
+    Format and Encoding Issues [format_encoding_issues] - Status: FAIL
+    Purpose: Ensures data types, encodings, and formatting follow expectations.
+    Metrics:
+      - Summary: One or more format/encoding checks failed.
+      - Insights: [Issue found: numeric values stored as strings detected., Issue found: multiple column naming conventions detected.]
+      - Checks evaluated: [format_encoding_issues.mixed_case_inconsistency, format_encoding_issues.string_encoding_errors, format_encoding_issues.whitespace_contamination, format_encoding_issues.date_format_consistency, format_encoding_issues.numeric_stored_as_string, format_encoding_issues.column_naming_inconsistencies]
+
+      Mixed Case Inconsistency [format_encoding_issues.mixed_case_inconsistency] - Status: OK
+      Purpose: Are categorical values inconsistent in capitalization?
+      Metrics:
+        - Summary: Result: no capitalization inconsistencies detected.
+        - Metrics:
+          - inconsistent_columns:
+
+      String Encoding Errors [format_encoding_issues.string_encoding_errors] - Status: OK
+      Purpose: Are there any garbled or non-ASCII characters in text fields?
+      Metrics:
+        - Summary: Result: no encoding anomalies detected.
+        - Metrics:
+          - columns_with_encoding_flags:
+
+      Whitespace Contamination [format_encoding_issues.whitespace_contamination] - Status: OK
+      Purpose: Do string fields contain leading or trailing whitespace?
+      Metrics:
+        - Summary: Result: no leading or trailing whitespace detected.
+        - Metrics:
+          - columns_with_whitespace:
+
+      Date Format Consistency [format_encoding_issues.date_format_consistency] - Status: OK
+      Purpose: Are dates stored in a consistent, parseable format?
+      Metrics:
+        - Summary: Result: date-like fields are consistently formatted.
+        - Metrics:
+          - columns_with_inconsistent_dates:
+
+      Numeric Stored as String [format_encoding_issues.numeric_stored_as_string] - Status: FAIL
+      Purpose: Are numeric columns incorrectly stored as strings?
+      Metrics:
+        - Summary: Issue found: numeric values stored as strings detected.
+        - Metrics:
+          - numeric_like_columns:
+            - S1901 c01 001e:
+              - non_numeric_examples: [Estimate!!Households!!Total]
+              - numeric_like_fraction: 100.00%
+            - S1901 c01 001m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total]
+              - numeric_like_fraction: 100.00%
+            - S1901 c01 002e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!Less than $10,000, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 002m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!Less than $10,000, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 003e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$10,000 to $14,999, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 003m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$10,000 to $14,999, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 004e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$15,000 to $24,999, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 004m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$15,000 to $24,999, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 005e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$25,000 to $34,999, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 005m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$25,000 to $34,999, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 006e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$35,000 to $49,999, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 006m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$35,000 to $49,999, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 007e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$50,000 to $74,999, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 007m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$50,000 to $74,999, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 008e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$75,000 to $99,999, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 008m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$75,000 to $99,999, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 009e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$100,000 to $149,999, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 009m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$100,000 to $149,999, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 010e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$150,000 to $199,999, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 010m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$150,000 to $199,999, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 011e:
+              - non_numeric_examples: [Estimate!!Households!!Total!!$200,000 or more, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 011m:
+              - non_numeric_examples: [Margin of Error!!Households!!Total!!$200,000 or more, **, **, **, **]
+              - numeric_like_fraction: 97.18%
+            - S1901 c01 012e:
+              - non_numeric_examples: [Estimate!!Households!!Median income (dollars), -, -, -, -]
+              - numeric_like_fraction: 90.05%
+            - S1901 c01 012m:
+              - non_numeric_examples: [Margin of Error!!Households!!Median income (dollars), **, **, **, **]
+              - numeric_like_fraction: 90.05%
+            - S1901 c01 013e:
+              - non_numeric_examples: [Estimate!!Households!!Mean income (dollars), N, -, -, N]
+              - numeric_like_fraction: 94.48%
+            - S1901 c01 013m:
+              - non_numeric_examples: [Margin of Error!!Households!!Mean income (dollars), N, **, **, N]
+              - numeric_like_fraction: 94.48%
+            - S1901 c01 014e:
+              - non_numeric_examples: [Estimate!!Households!!PERCENT ALLOCATED!!Household income in the past 12 months, -, -, -, -]
+              - numeric_like_fraction: 97.18%
+            - S1901 c02 001e:
+              - non_numeric_examples: [Estimate!!Families!!Total]
+              - numeric_like_fraction: 100.00%
+            - S1901 c02 001m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total]
+              - numeric_like_fraction: 100.00%
+            - S1901 c02 002e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!Less than $10,000, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 002m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!Less than $10,000, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 003e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$10,000 to $14,999, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 003m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$10,000 to $14,999, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 004e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$15,000 to $24,999, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 004m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$15,000 to $24,999, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 005e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$25,000 to $34,999, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 005m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$25,000 to $34,999, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 006e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$35,000 to $49,999, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 006m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$35,000 to $49,999, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 007e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$50,000 to $74,999, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 007m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$50,000 to $74,999, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 008e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$75,000 to $99,999, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 008m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$75,000 to $99,999, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 009e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$100,000 to $149,999, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 009m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$100,000 to $149,999, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 010e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$150,000 to $199,999, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 010m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$150,000 to $199,999, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 011e:
+              - non_numeric_examples: [Estimate!!Families!!Total!!$200,000 or more, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 011m:
+              - non_numeric_examples: [Margin of Error!!Families!!Total!!$200,000 or more, **, **, **, **]
+              - numeric_like_fraction: 96.25%
+            - S1901 c02 012e:
+              - non_numeric_examples: [Estimate!!Families!!Median income (dollars), -, -, -, -]
+              - numeric_like_fraction: 88.04%
+            - S1901 c02 012m:
+              - non_numeric_examples: [Margin of Error!!Families!!Median income (dollars), **, **, **, **]
+              - numeric_like_fraction: 88.04%
+            - S1901 c02 013e:
+              - non_numeric_examples: [Estimate!!Families!!Mean income (dollars), N, N, -, N]
+              - numeric_like_fraction: 92.76%
+            - S1901 c02 013m:
+              - non_numeric_examples: [Margin of Error!!Families!!Mean income (dollars), N, N, **, N]
+              - numeric_like_fraction: 92.76%
+            - S1901 c02 015e:
+              - non_numeric_examples: [Estimate!!Families!!PERCENT ALLOCATED!!Family income in the past 12 months, -, -, -, -]
+              - numeric_like_fraction: 96.25%
+            - S1901 c03 001e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total]
+              - numeric_like_fraction: 100.00%
+            - S1901 c03 001m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total]
+              - numeric_like_fraction: 100.00%
+            - S1901 c03 002e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!Less than $10,000, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 002m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!Less than $10,000, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 003e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$10,000 to $14,999, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 003m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$10,000 to $14,999, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 004e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$15,000 to $24,999, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 004m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$15,000 to $24,999, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 005e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$25,000 to $34,999, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 005m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$25,000 to $34,999, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 006e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$35,000 to $49,999, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 006m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$35,000 to $49,999, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 007e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$50,000 to $74,999, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 007m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$50,000 to $74,999, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 008e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$75,000 to $99,999, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 008m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$75,000 to $99,999, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 009e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$100,000 to $149,999, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 009m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$100,000 to $149,999, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 010e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$150,000 to $199,999, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 010m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$150,000 to $199,999, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 011e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Total!!$200,000 or more, -, -, -, -]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 011m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Total!!$200,000 or more, **, **, **, **]
+              - numeric_like_fraction: 95.70%
+            - S1901 c03 012e:
+              - non_numeric_examples: [Estimate!!Married-couple families!!Median income (dollars), -, -, -, -]
+              - numeric_like_fraction: 86.70%
+            - S1901 c03 012m:
+              - non_numeric_examples: [Margin of Error!!Married-couple families!!Median income (dollars), **, **, **, **]
+              - numeric_like_fraction: 86.70%
+            - S1901 c04 001e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total]
+              - numeric_like_fraction: 100.00%
+            - S1901 c04 001m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total]
+              - numeric_like_fraction: 100.00%
+            - S1901 c04 002e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!Less than $10,000, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 002m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!Less than $10,000, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 003e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$10,000 to $14,999, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 003m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$10,000 to $14,999, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 004e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$15,000 to $24,999, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 004m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$15,000 to $24,999, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 005e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$25,000 to $34,999, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 005m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$25,000 to $34,999, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 006e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$35,000 to $49,999, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 006m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$35,000 to $49,999, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 007e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$50,000 to $74,999, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 007m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$50,000 to $74,999, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 008e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$75,000 to $99,999, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 008m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$75,000 to $99,999, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 009e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$100,000 to $149,999, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 009m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$100,000 to $149,999, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 010e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$150,000 to $199,999, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 010m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$150,000 to $199,999, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 011e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Total!!$200,000 or more, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 011m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Total!!$200,000 or more, **, **, **, **]
+              - numeric_like_fraction: 94.88%
+            - S1901 c04 012e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Median income (dollars), -, -, -, -]
+              - numeric_like_fraction: 80.68%
+            - S1901 c04 012m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Median income (dollars), **, **, **, **]
+              - numeric_like_fraction: 80.68%
+            - S1901 c04 013e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!Mean income (dollars), N, -, -, -]
+              - numeric_like_fraction: 88.96%
+            - S1901 c04 013m:
+              - non_numeric_examples: [Margin of Error!!Nonfamily households!!Mean income (dollars), N, **, **, **]
+              - numeric_like_fraction: 88.96%
+            - S1901 c04 016e:
+              - non_numeric_examples: [Estimate!!Nonfamily households!!PERCENT ALLOCATED!!Nonfamily income in the past 12 months, -, -, -, -]
+              - numeric_like_fraction: 94.88%
+
+      Column Naming Convention Inconsistencies [format_encoding_issues.column_naming_inconsistencies] - Status: FAIL
+      Purpose: Are column names consistent (e.g., customer_id vs customerID)?
+      Metrics:
+        - Summary: Issue found: multiple column naming conventions detected.
+        - Metrics:
+          - column_styles:
+            - Geo id: mixed_with_underscore
+            - Name: UPPER
+            - S1901 c01 001e: mixed_with_underscore
+            - S1901 c01 001m: mixed_with_underscore
+            - S1901 c01 002e: mixed_with_underscore
+            - S1901 c01 002m: mixed_with_underscore
+            - S1901 c01 003e: mixed_with_underscore
+            - S1901 c01 003m: mixed_with_underscore
+            - S1901 c01 004e: mixed_with_underscore
+            - S1901 c01 004m: mixed_with_underscore
+            - S1901 c01 005e: mixed_with_underscore
+            - S1901 c01 005m: mixed_with_underscore
+            - S1901 c01 006e: mixed_with_underscore
+            - S1901 c01 006m: mixed_with_underscore
+            - S1901 c01 007e: mixed_with_underscore
+            - S1901 c01 007m: mixed_with_underscore
+            - S1901 c01 008e: mixed_with_underscore
+            - S1901 c01 008m: mixed_with_underscore
+            - S1901 c01 009e: mixed_with_underscore
+            - S1901 c01 009m: mixed_with_underscore
+            - S1901 c01 010e: mixed_with_underscore
+            - S1901 c01 010m: mixed_with_underscore
+            - S1901 c01 011e: mixed_with_underscore
+            - S1901 c01 011m: mixed_with_underscore
+            - S1901 c01 012e: mixed_with_underscore
+            - S1901 c01 012m: mixed_with_underscore
+            - S1901 c01 013e: mixed_with_underscore
+            - S1901 c01 013m: mixed_with_underscore
+            - S1901 c01 014e: mixed_with_underscore
+            - S1901 c01 014m: mixed_with_underscore
+            - S1901 c01 015e: mixed_with_underscore
+            - S1901 c01 015m: mixed_with_underscore
+            - S1901 c01 016e: mixed_with_underscore
+            - S1901 c01 016m: mixed_with_underscore
+            - S1901 c02 001e: mixed_with_underscore
+            - S1901 c02 001m: mixed_with_underscore
+            - S1901 c02 002e: mixed_with_underscore
+            - S1901 c02 002m: mixed_with_underscore
+            - S1901 c02 003e: mixed_with_underscore
+            - S1901 c02 003m: mixed_with_underscore
+            - S1901 c02 004e: mixed_with_underscore
+            - S1901 c02 004m: mixed_with_underscore
+            - S1901 c02 005e: mixed_with_underscore
+            - S1901 c02 005m: mixed_with_underscore
+            - S1901 c02 006e: mixed_with_underscore
+            - S1901 c02 006m: mixed_with_underscore
+            - S1901 c02 007e: mixed_with_underscore
+            - S1901 c02 007m: mixed_with_underscore
+            - S1901 c02 008e: mixed_with_underscore
+            - S1901 c02 008m: mixed_with_underscore
+            - S1901 c02 009e: mixed_with_underscore
+            - S1901 c02 009m: mixed_with_underscore
+            - S1901 c02 010e: mixed_with_underscore
+            - S1901 c02 010m: mixed_with_underscore
+            - S1901 c02 011e: mixed_with_underscore
+            - S1901 c02 011m: mixed_with_underscore
+            - S1901 c02 012e: mixed_with_underscore
+            - S1901 c02 012m: mixed_with_underscore
+            - S1901 c02 013e: mixed_with_underscore
+            - S1901 c02 013m: mixed_with_underscore
+            - S1901 c02 014e: mixed_with_underscore
+            - S1901 c02 014m: mixed_with_underscore
+            - S1901 c02 015e: mixed_with_underscore
+            - S1901 c02 015m: mixed_with_underscore
+            - S1901 c02 016e: mixed_with_underscore
+            - S1901 c02 016m: mixed_with_underscore
+            - S1901 c03 001e: mixed_with_underscore
+            - S1901 c03 001m: mixed_with_underscore
+            - S1901 c03 002e: mixed_with_underscore
+            - S1901 c03 002m: mixed_with_underscore
+            - S1901 c03 003e: mixed_with_underscore
+            - S1901 c03 003m: mixed_with_underscore
+            - S1901 c03 004e: mixed_with_underscore
+            - S1901 c03 004m: mixed_with_underscore
+            - S1901 c03 005e: mixed_with_underscore
+            - S1901 c03 005m: mixed_with_underscore
+            - S1901 c03 006e: mixed_with_underscore
+            - S1901 c03 006m: mixed_with_underscore
+            - S1901 c03 007e: mixed_with_underscore
+            - S1901 c03 007m: mixed_with_underscore
+            - S1901 c03 008e: mixed_with_underscore
+            - S1901 c03 008m: mixed_with_underscore
+            - S1901 c03 009e: mixed_with_underscore
+            - S1901 c03 009m: mixed_with_underscore
+            - S1901 c03 010e: mixed_with_underscore
+            - S1901 c03 010m: mixed_with_underscore
+            - S1901 c03 011e: mixed_with_underscore
+            - S1901 c03 011m: mixed_with_underscore
+            - S1901 c03 012e: mixed_with_underscore
+            - S1901 c03 012m: mixed_with_underscore
+            - S1901 c03 013e: mixed_with_underscore
+            - S1901 c03 013m: mixed_with_underscore
+            - S1901 c03 014e: mixed_with_underscore
+            - S1901 c03 014m: mixed_with_underscore
+            - S1901 c03 015e: mixed_with_underscore
+            - S1901 c03 015m: mixed_with_underscore
+            - S1901 c03 016e: mixed_with_underscore
+            - S1901 c03 016m: mixed_with_underscore
+            - S1901 c04 001e: mixed_with_underscore
+            - S1901 c04 001m: mixed_with_underscore
+            - S1901 c04 002e: mixed_with_underscore
+            - S1901 c04 002m: mixed_with_underscore
+            - S1901 c04 003e: mixed_with_underscore
+            - S1901 c04 003m: mixed_with_underscore
+            - S1901 c04 004e: mixed_with_underscore
+            - S1901 c04 004m: mixed_with_underscore
+            - S1901 c04 005e: mixed_with_underscore
+            - S1901 c04 005m: mixed_with_underscore
+            - S1901 c04 006e: mixed_with_underscore
+            - S1901 c04 006m: mixed_with_underscore
+            - S1901 c04 007e: mixed_with_underscore
+            - S1901 c04 007m: mixed_with_underscore
+            - S1901 c04 008e: mixed_with_underscore
+            - S1901 c04 008m: mixed_with_underscore
+            - S1901 c04 009e: mixed_with_underscore
+            - S1901 c04 009m: mixed_with_underscore
+            - S1901 c04 010e: mixed_with_underscore
+            - S1901 c04 010m: mixed_with_underscore
+            - S1901 c04 011e: mixed_with_underscore
+            - S1901 c04 011m: mixed_with_underscore
+            - S1901 c04 012e: mixed_with_underscore
+            - S1901 c04 012m: mixed_with_underscore
+            - S1901 c04 013e: mixed_with_underscore
+            - S1901 c04 013m: mixed_with_underscore
+            - S1901 c04 014e: mixed_with_underscore
+            - S1901 c04 014m: mixed_with_underscore
+            - S1901 c04 015e: mixed_with_underscore
+            - S1901 c04 015m: mixed_with_underscore
+            - S1901 c04 016e: mixed_with_underscore
+            - S1901 c04 016m: mixed_with_underscore
+            - Unnamed: 130: contains spaces
+          - detected_styles: [UPPER, contains spaces, mixed_with_underscore]
+
+    Panel Structure Issues [panel_structure_issues] - Status: PENDING
+    Purpose: Validates entity-time structure for longitudinal datasets.
+    Metrics:
+      - Summary: Not evaluated yet. Future checks will ensure entity/time keys are defined and that the panel has no duplicate or missing periods.
+
+  Statistical Integrity [statistical_integrity] - Status: FAIL
+  Purpose: Evaluate distributional properties and analytical quality metrics.
+
+    Distribution & Variance Issues [distribution_variance_issues] - Status: OK
+    Purpose: Skewness, kurtosis, zero-inflation, variance/CV, and panel variation ratios.
+    Metrics:
+      - Checks run: [distribution_variance_issues.skewness, distribution_variance_issues.kurtosis, distribution_variance_issues.zero_inflation, distribution_variance_issues.variance_cv, distribution_variance_issues.within_between_variation]
+
+      Skewness [distribution_variance_issues.skewness] - Status: OK
+      Purpose: Skewness coefficient per numeric column.
+      Metrics:
+        - Issue detected: No
+        - Flagged columns:
+        - All skewness:
+        - Skew threshold: 2
+
+      Kurtosis [distribution_variance_issues.kurtosis] - Status: OK
+      Purpose: Excess kurtosis (heavy/light tails) per numeric column.
+      Metrics:
+        - Issue detected: No
+        - Flagged columns:
+        - All kurtosis:
+        - Kurtosis threshold: 7
+
+      Zero-Inflation [distribution_variance_issues.zero_inflation] - Status: OK
+      Purpose: Proportion of zeros for count-like variables.
+      Metrics:
+        - Issue detected: No
+        - Flagged columns:
+        - Zero fractions:
+        - Zero inflation threshold: 0.5
+
+      Variance and Coefficient of Variation [distribution_variance_issues.variance_cv] - Status: OK
+      Purpose: Assess sufficiency of variation via variance and CV.
+      Metrics:
+        - Issue detected: No
+        - Note: Variance/std. values are per-column sample statistics (ddof=1); CV is std/mean.
+        - Low variation columns:
+        - High variation columns:
+        - All metrics:
+        - Low cv threshold: 0.05
+        - High cv threshold: 5
+
+      Within vs. Between Variation [distribution_variance_issues.within_between_variation] - Status: OK
+      Purpose: Ratio of within-entity to between-entity variation (first identifier column).
+      Metrics:
+        - Issue detected: No
+        - Ratios within over between:
+          - Unnamed: 130: nan
+        - Components:
+          - Unnamed: 130:
+            - Within variance: nan
+            - Between variance: nan
+        - Identifier column: GEO_ID
+        - Flagged extremes:
+
+    Basic Validity Mirrors [basic_validity_mirrors] - Status: FAIL
+    Purpose: Mirror key structural checks: mixed types, duplicate rows, duplicate IDs.
+    Metrics:
+      - Checks run: [basic_validity_mirrors.mixed_types, basic_validity_mirrors.duplicate_rows, basic_validity_mirrors.duplicate_identifiers]
+
+      Mixed Type Columns [basic_validity_mirrors.mixed_types] - Status: FAIL
+      Purpose: Columns that mix python types or contain numeric-looking text among non-numeric values.
+      Metrics:
+        - Issue detected: Yes
+        - Columns:
+          - S1901_C01_001E:
+            - Detected python types: [int, str]
+            - Numeric like strings: 4095
+            - Example values: [Estimate!!Households!!Total, 5768, 12954, 20131, 1860, 9604, 679, 24426 ... (+17 more)]
+          - S1901_C01_001M:
+            - Detected python types: [int, str]
+            - Numeric like strings: 4095
+            - Example values: [Margin of Error!!Households!!Total, 303, 592, 780, 182, 524, 173, 977 ... (+17 more)]
+          - S1901_C01_002E:
+            - Detected python types: [str]
+            - Numeric like strings: 32819
+            - Example values: [Estimate!!Households!!Total!!Less than $10,000, 24.7, 21.9, 26.7, 23.0, 16.7, 20.3, 23.7 ... (+17 more)]
+          - S1901_C01_002M:
+            - Detected python types: [str]
+            - Numeric like strings: 32819
+            - Example values: [Margin of Error!!Households!!Total!!Less than $10,000, 3.8, 2.9, 2.2, 5.2, 2.8, 12.3, 2.1 ... (+17 more)]
+          - S1901_C01_003E:
+            - Detected python types: [str]
+            - Numeric like strings: 32819
+            - Example values: [Estimate!!Households!!Total!!$10,000 to $14,999, 13.7, 12.3, 11.5, 15.2, 11.9, 24.4, 9.8 ... (+17 more)]
+          - S1901_C01_003M:
+            - Detected python types: [str]
+            - Numeric like strings: 32819
+            - Example values: [Margin of Error!!Households!!Total!!$10,000 to $14,999, 2.6, 2.2, 1.9, 6.3, 2.8, 11.8, 1.4 ... (+17 more)]
+          - S1901_C01_004E:
+            - Detected python types: [str]
+            - Numeric like strings: 32819
+            - Example values: [Estimate!!Households!!Total!!$15,000 to $24,999, 26.1, 21.9, 17.9, 21.5, 22.9, 20.3, 17.4 ... (+17 more)]
+          - S1901_C01_004M:
+            - Detected python types: [str]
+            - Numeric like strings: 32819
+            - Example values: [Margin of Error!!Households!!Total!!$15,000 to $24,999, 3.2, 3.1, 1.8, 7.3, 3.9, 12.3, 1.8 ... (+17 more)]
+          - ... (+99 more)
+
+      Duplicate Rows [basic_validity_mirrors.duplicate_rows] - Status: OK
+      Purpose: Detect exact duplicate rows in the dataset.
+      Metrics:
+        - Issue detected: No
+        - Duplicate row count: 0
+        - Example duplicate indices: []
+
+      Duplicate Identifiers [basic_validity_mirrors.duplicate_identifiers] - Status: OK
+      Purpose: Detect duplicates in identifier-like columns.
+      Metrics:
+        - Issue detected: No
+        - Identifier columns evaluated: [GEO_ID]
+        - Duplicate summary:
+
+    Value Range & Indicator Validity [value_range_validity_issues] - Status: WARN
+    Purpose: Binary validity, unit-interval bounds, and excessive zeros (general).
+    Metrics:
+      - Checks run: [value_range_validity_issues.binary_validity, value_range_validity_issues.unit_interval_bounds, value_range_validity_issues.excessive_zeros_simple, value_range_validity_issues.semantic_bounds]
+
+      Binary/Indicator Validity [value_range_validity_issues.binary_validity] - Status: OK
+      Purpose: Detect columns that behave like indicators and flag values outside {0,1}.
+      Metrics:
+        - Issue detected: No
+        - Indicator candidates:
+        - Invalid binary columns:
+        - Detection min fraction: 60.00%
+
+      Unit Interval Bounds [value_range_validity_issues.unit_interval_bounds] - Status: N/A
+      Purpose: Columns mostly in [0,1]: flag values outside the unit interval.
+      Metrics:
+        - Issue detected: No
+        - Evaluated columns: []
+        - Flagged fail:
+        - Flagged warn:
+        - Warn threshold fraction outside: 0.50%
+        - Fail threshold fraction outside: 2.00%
+        - Detection min fraction in unit: 90.00%
+
+      Excessive Zeros (Simple) [value_range_validity_issues.excessive_zeros_simple] - Status: WARN
+      Purpose: Flag variables with large proportions of exact zeros using percentile heuristics (warn-only).
+      Metrics:
+        - Issue detected: Yes
+        - Zero fractions:
+          - S1901_C01_001E: 0.02822
+          - S1901_C01_001M: 0
+          - S1901_C01_002E: 0.1418
+          - S1901_C01_002M: 0
+          - S1901_C01_003E: 0.1757
+          - S1901_C01_003M: 0
+          - S1901_C01_004E: 0.09772
+          - S1901_C01_004M: 0
+          - ... (+97 more)
+        - Zero percentiles:
+          - S1901_C01_001E:
+            - P30: 339
+            - P50: 1032
+          - S1901_C01_001M:
+            - P30: 85
+            - P50: 159
+          - S1901_C01_002E:
+            - P30: 2.2
+            - P50: 3.8
+          - S1901_C01_002M:
+            - P30: 1.9
+            - P50: 3
+          - S1901_C01_003E:
+            - P30: 1.3
+            - P50: 2.6
+          - S1901_C01_003M:
+            - P30: 1.6
+            - P50: 2.7
+          - S1901_C01_004E:
+            - P30: 3.8
+            - P50: 6.1
+          - S1901_C01_004M:
+            - P30: 2.4
+            - P50: 3.8
+          - ... (+97 more)
+        - Warned columns:
+          - S1901_C02_003E:
+            - Zero fraction: 36.50%
+            - Warn percentile value: 0
+            - Fail percentile value: 0.7
+            - Warn percentile: 30
+            - Fail percentile: 50
+            - Numeric coverage fraction: 96.25%
+          - S1901_C03_002E:
+            - Zero fraction: 42.14%
+            - Warn percentile value: 0
+            - Fail percentile value: 0.5
+            - Warn percentile: 30
+            - Fail percentile: 50
+            - Numeric coverage fraction: 95.70%
+          - S1901_C04_010E:
+            - Zero fraction: 42.78%
+            - Warn percentile value: 0
+            - Fail percentile value: 1.1
+            - Warn percentile: 30
+            - Fail percentile: 50
+            - Numeric coverage fraction: 94.88%
+          - S1901_C04_011E:
+            - Zero fraction: 44.32%
+            - Warn percentile value: 0
+            - Fail percentile value: 0.8
+            - Warn percentile: 30
+            - Fail percentile: 50
+            - Numeric coverage fraction: 94.88%
+        - Failed columns:
+          - S1901_C03_003E:
+            - Zero fraction: 52.10%
+            - Warn percentile value: 0
+            - Fail percentile value: 0
+            - Warn percentile: 30
+            - Fail percentile: 50
+            - Numeric coverage fraction: 95.70%
+        - Skipped as indicator: []
+        - Warn percentile: 30
+        - Fail percentile: 50
+        - Zero percentile tolerance: 1e-08
+        - Numeric string min fraction for zero check: 40.00%
+        - Warn threshold fraction: 30.00%
+        - Fail threshold fraction: 50.00%
+
+      Semantic Bounds [value_range_validity_issues.semantic_bounds] - Status: N/A
+      Purpose: No columns met the criteria for semantic bound evaluation.
+      Metrics:
+        - Evaluated columns: []
+
+    Correlation & Multicollinearity Issues [correlation_multicollinearity_issues] - Status: UNKNOWN
+    Purpose: Pairwise correlation (Pearson/Spearman), perfect correlations, and VIF.
+    Metrics:
+      - Checks run: [correlation_multicollinearity_issues.pairwise_correlation, correlation_multicollinearity_issues.perfect_correlation, correlation_multicollinearity_issues.vif]
+
+      Pairwise Correlation [correlation_multicollinearity_issues.pairwise_correlation] - Status: N/A
+      Purpose: Fewer than two numeric columns available.
+      Metrics:
+        - Numeric columns: [Unnamed: 130]
+
+      Perfect Correlation [correlation_multicollinearity_issues.perfect_correlation] - Status: N/A
+      Purpose: Fewer than two numeric columns available.
+      Metrics:
+        - Numeric columns: [Unnamed: 130]
+
+      Multicollinearity (VIF) [correlation_multicollinearity_issues.vif] - Status: N/A
+      Purpose: Fewer than two numeric columns available.
+      Metrics:
+        - Numeric columns: [Unnamed: 130]
+
+    Outliers & Extremes [outliers_extremes_issues] - Status: OK
+    Purpose: Univariate (Z/IQR) and multivariate (Mahalanobis) outliers; leverage; Cook's/DFFITS/DFBETAS when target present.
+    Metrics:
+      - Checks run: [outliers_extremes_issues.univariate_outliers, outliers_extremes_issues.multivariate_outliers, outliers_extremes_issues.influential_observations]
+
+      Univariate Outliers [outliers_extremes_issues.univariate_outliers] - Status: OK
+      Purpose: Extreme values per variable via Z-scores and IQR fences.
+      Metrics:
+        - Issue detected: No
+        - Summary by column:
+        - Total flagged: 0
+        - Numeric columns evaluated: [Unnamed: 130]
+
+      Multivariate Outliers [outliers_extremes_issues.multivariate_outliers] - Status: N/A
+      Purpose: Need at least two numeric columns to compute Mahalanobis distance.
+      Metrics:
+        - Numeric columns: [Unnamed: 130]
+
+      Influential Observations [outliers_extremes_issues.influential_observations] - Status: N/A
+      Purpose: Need at least two numeric columns to compute leverage.
+      Metrics:
+        - Numeric columns: [Unnamed: 130]
+
+    Normality & Homoscedasticity Issues [normality_isssues] - Status: OK
+    Purpose: Normality (KS, Q–Q fit) per variable; residual normality; Breusch–Pagan and White tests for homoscedasticity.
+    Metrics:
+      - Checks run: [normality_isssues.variable_normality, normality_isssues.residual_normality_homoscedasticity]
+
+      Variable Normality [normality_isssues.variable_normality] - Status: OK
+      Purpose: KS against estimated Normal and Q–Q fit (R^2) per numeric column.
+      Metrics:
+        - Issue detected: No
+        - Note: KS uses 1.36/sqrt(n) as a heuristic critical value (parameters estimated).
+        - Flagged columns:
+        - All metrics:
+        - Alpha: 0.05
+
+      Residual Normality & Homoscedasticity [normality_isssues.residual_normality_homoscedasticity] - Status: N/A
+      Purpose: Target column not provided. Set context.computed_statistics['target_column'] to enable residual-based tests.
+      Metrics:
+        - Numeric columns: [Unnamed: 130]
+        - Target column: None
+
+  Logical Integrity [logical_integrity] - Status: NOT RUN
+  Purpose: Validate domain rules, value ranges, and business logic constraints.
+  Metrics:
+    - Note: Logical checks to be defined.
