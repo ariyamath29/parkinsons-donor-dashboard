@@ -2,4 +2,4 @@ pandas
 geopandas
 numpy
 folium
-matplotlib (plotly)
+matplotlib
