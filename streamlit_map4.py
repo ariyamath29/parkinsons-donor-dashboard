@@ -106,8 +106,8 @@ plt.rcParams.update({
     "font.family":      "sans-serif",
 })
 
-# ── Data loading — matches PFAnalysis.py exactly ───────────────────────────────
-@st.cache_data(show_spinner="Loading donation data...")
+
+## troubleshooting
 def load_data():
     if not os.path.exists(DATA_FILE):
         raise FileNotFoundError(
@@ -162,7 +162,7 @@ df_raw = load_data()
 tab_a, tab_b, tab_c = st.tabs(["Interactive Map", "Donation Data"])
 
 # ══════════════════════════════════════════════════════════════════════════════
-# TAB A — Interactive Map (PyDeck — placeholder preserved for teammates)
+# TAB A — Interactive Map 
 # ══════════════════════════════════════════════════════════════════════════════
 with tab_a:
     st.header("Interactive Map")
@@ -208,7 +208,7 @@ with tab_b:
 
     st.divider()
 
-    # ── KPI cards ─────────────────────────────────────────────────────────────
+    # ── KPIs ─────────────────────────────────────────────────────────────
     st.markdown('<p class="section-header">Summary Statistics</p>', unsafe_allow_html=True)
 
     total_raised  = df["gift_amount"].sum()
