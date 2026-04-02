@@ -251,7 +251,7 @@ def main():
     st.sidebar.header("1. Choose View Level")
     view_level = st.sidebar.selectbox(
         "Select Map Level:",
-        ["State", "County", "ZIP Code", "Chapter", "Region"]
+        ["County", "State", "ZIP Code", "Chapter", "Region"]
     )
 
     st.sidebar.header("2. Data Filters")
