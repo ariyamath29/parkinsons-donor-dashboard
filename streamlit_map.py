@@ -110,14 +110,14 @@ def get_map_data(level, df):
     Returns the aggressively aggregated geometry for Folium parsing.
     """
     if level == "State":
-        gdf = gpd.read_file('./geopandas_visualizations/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
+        gdf = gpd.read_file('./shapefiles/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
         gdf = gdf[~gdf['STUSPS'].isin(['AK', 'HI', 'PR', 'GU', 'VI', 'AS', 'MP'])]
         grouped = df.groupby('State').agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
         merged = gdf.merge(grouped, left_on='NAME', right_on='State', how='left')
         hover_col = 'NAME'
         
     elif level == "County":
-        gdf = gpd.read_file('./geopandas_visualizations/cb_2018_us_county_500k/cb_2018_us_county_500k.shp').to_crs(epsg=4326)
+        gdf = gpd.read_file('./shapefiles/cb_2018_us_county_500k/cb_2018_us_county_500k.shp').to_crs(epsg=4326)
         gdf = gdf[~gdf['STATEFP'].isin(['02', '15', '72', '66', '78', '60', '69'])] 
         
         fips_to_state = {
@@ -142,7 +142,7 @@ def get_map_data(level, df):
         hover_col = 'Hover_Label'
         
     elif level == "ZIP Code":
-        gdf = gpd.read_file('./geopandas_visualizations/tl_2025_us_zcta520/tl_2025_us_zcta520.shp').to_crs(epsg=4326)
+        gdf = gpd.read_file('./shapefiles/tl_2025_us_zcta520/tl_2025_us_zcta520.shp').to_crs(epsg=4326)
         gdf['ZCTA5CE20'] = gdf['ZCTA5CE20'].astype(str).str.zfill(5)
         
         states_to_drop = ['Alaska', 'Hawaii', 'Puerto Rico', 'Guam', 'Virgin Islands', 'American Samoa', 'Northern Mariana Islands']
@@ -153,7 +153,7 @@ def get_map_data(level, df):
         hover_col = 'Zip Code'
         
     elif level in ["Chapter", "Region"]:
-        gdf = gpd.read_file('./geopandas_visualizations/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
+        gdf = gpd.read_file('./shapefiles/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
         gdf = gdf[~gdf['STUSPS'].isin(['AK', 'HI', 'PR', 'GU', 'VI', 'AS', 'MP'])]
         
         try:
