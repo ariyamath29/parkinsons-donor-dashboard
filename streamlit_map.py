@@ -142,7 +142,7 @@ def get_map_data(level, df):
         hover_col = 'Hover_Label'
         
     elif level == "ZIP Code":
-        gdf = gpd.read_file('./geopandas_visualizations/tl_2020_us_zcta520/tl_2020_us_zcta520.shp').to_crs(epsg=4326)
+        gdf = gpd.read_file('./geopandas_visualizations/tl_2025_us_zcta520/tl_2025_us_zcta520.shp').to_crs(epsg=4326)
         gdf['ZCTA5CE20'] = gdf['ZCTA5CE20'].astype(str).str.zfill(5)
         
         states_to_drop = ['Alaska', 'Hawaii', 'Puerto Rico', 'Guam', 'Virgin Islands', 'American Samoa', 'Northern Mariana Islands']
