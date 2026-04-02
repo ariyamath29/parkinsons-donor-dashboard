@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Donor & Wealth Geographic Intelligence Application
-Map Page – Streamlit Implementation
+Map Page – Streamlit Implementation (Folium Version)
 """
 
 import streamlit as st
@@ -12,6 +12,7 @@ import geopandas as gpd
 import folium
 from streamlit_folium import st_folium
 import os
+import datetime
 
 # ── Page config ──────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -33,17 +34,6 @@ st.markdown("""
     }
     .metric-label { font-size: 12px; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
     .metric-value { font-size: 24px; font-weight: 700; color: #111827; margin-top: 2px; }
-    .placeholder-badge {
-        background: #fef3c7; color: #92400e;
-        font-size: 10px; font-weight: 700;
-        padding: 2px 6px; border-radius: 4px;
-        text-transform: uppercase; letter-spacing: 0.05em;
-    }
-    .section-header {
-        font-size: 11px; font-weight: 700; color: #6b7280;
-        text-transform: uppercase; letter-spacing: 0.08em;
-        margin: 16px 0 6px 0;
-    }
     [data-testid="stSidebar"] { background: #1e293b; }
     [data-testid="stSidebar"] * { color: #e2e8f0 !important; }
     [data-testid="stSidebar"] .stSelectbox label,
@@ -51,199 +41,39 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ── Constants ─────────────────────────────────────────────────────────────────
-ZIP_SHP_PATH   = r"C:\Users\ariya\ParkinsonHM\ParkinsonsPT2\zipcode_data\tl_2025_us_zcta520.shp"
-COUNTY_SHP_PATH = r"C:\Users\ariya\ParkinsonHM\ParkinsonsPT2\county_data\tl_2025_us_county.shp"
-STATE_FIPS = {
-    "01":"Alabama","02":"Alaska","04":"Arizona","05":"Arkansas","06":"California",
-    "08":"Colorado","09":"Connecticut","10":"Delaware","11":"District of Columbia",
-    "12":"Florida","13":"Georgia","15":"Hawaii","16":"Idaho","17":"Illinois",
-    "18":"Indiana","19":"Iowa","20":"Kansas","21":"Kentucky","22":"Louisiana",
-    "23":"Maine","24":"Maryland","25":"Massachusetts","26":"Michigan","27":"Minnesota",
-    "28":"Mississippi","29":"Missouri","30":"Montana","31":"Nebraska","32":"Nevada",
-    "33":"New Hampshire","34":"New Jersey","35":"New Mexico","36":"New York",
-    "37":"North Carolina","38":"North Dakota","39":"Ohio","40":"Oklahoma","41":"Oregon",
-    "42":"Pennsylvania","44":"Rhode Island","45":"South Carolina","46":"South Dakota",
-    "47":"Tennessee","48":"Texas","49":"Utah","50":"Vermont","51":"Virginia",
-    "53":"Washington","54":"West Virginia","55":"Wisconsin","56":"Wyoming",
-}
 
-# Continental US FIPS only (excludes territories + AK/HI for default view)
-CONTINENTAL_FIPS = {k for k, v in STATE_FIPS.items()
-                    if k not in ("02","15","60","66","69","72","78")}
-
-# ── Donation data path ────────────────────────────────────────────────────────
-# Point this to your actual .xlsx or .csv file, e.g.:
-#   r"C:\Users\ariya\Downloads\donations.xlsx"
-#   r"C:\Users\ariya\Downloads\donations.csv"
-DONATION_FILE_PATH = r"C:\Users\ariya\ParkinsonHM\ParkinsonsPT2\donations_zip.xlsx"
- 
-# ── Data loading ──────────────────────────────────────────────────────────────
+# --- 1. LOAD CORE DATA ---
 @st.cache_data(show_spinner="Loading donation data…")
 def load_donations():
-    path = DONATION_FILE_PATH
- 
+    path = 'valid_donation_us_50states_only.csv'
     if not os.path.exists(path):
-        st.error(f"Donation file not found:\n`{path}`\n\nPlease update DONATION_FILE_PATH in the script.")
+        st.error(f"Donation file not found: `{path}`")
         st.stop()
- 
-    ext = os.path.splitext(path)[1].lower()
- 
-    # Read file
-    if ext in (".xlsx", ".xls"):
-        df = pd.read_excel(path)
-    elif ext == ".csv":
-        df = pd.read_csv(path)
-    else:
-        st.error(f"Unsupported file type: `{ext}`. Use .csv or .xlsx")
-        st.stop()
- 
-    # Normalise column names: strip whitespace, lowercase, underscores
-    df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
- 
-    # Map common column name variations → standard internal names
-    rename_map = {}
-    for col in df.columns:
-        if col in ("zip_code", "zipcode", "zip"):
-            rename_map[col] = "zip"
-        elif col in ("state",):
-            rename_map[col] = "state"
-        elif col in ("gift_amount", "amount", "donation_amount", "gift"):
-            rename_map[col] = "gift_amount"
-        elif col in ("gift_date", "date", "donation_date"):
-            rename_map[col] = "gift_date"
-        elif col in ("constituent_id", "id", "donor_id", "constituent"):
-            rename_map[col] = "constituent_id"
-    df = df.rename(columns=rename_map)
- 
-    # Validate required columns exist
-    required = {"zip", "state", "gift_amount", "gift_date"}
-    missing = required - set(df.columns)
-    if missing:
-        st.error(f"Missing expected columns: {missing}\n\nFound columns: {list(df.columns)}")
-        st.stop()
- 
-    # Clean gift_amount: strip $, commas → float
-    if df["gift_amount"].dtype == object:
-        df["gift_amount"] = (
-            df["gift_amount"]
-            .astype(str)
-            .str.replace(r"[\$,\s]", "", regex=True)
-            .astype(float)
-        )
- 
-    # Clean ZIP: zero-pad to 5 digits
-    df["zip"] = df["zip"].astype(str).str.strip().str.zfill(5)
- 
-    # Parse dates
-    df["gift_date"] = pd.to_datetime(df["gift_date"], infer_datetime_format=True, errors="coerce")
- 
-    # Add year / month helpers
-    df["year"]  = df["gift_date"].dt.year
-    df["month"] = df["gift_date"].dt.month
- 
-    # Drop non-US records
-    us_states = set(STATE_FIPS.values())
-    df = df[df["state"].isin(us_states)].copy()
- 
-    # Ensure constituent_id exists
-    if "constituent_id" not in df.columns:
-        df["constituent_id"] = df.index.astype(str)
- 
-    return df.reset_index(drop=True)
- 
-@st.cache_resource(show_spinner="Loading ZIP shapefile – this may take a moment…")
-def load_zip_gdf():
-    if not os.path.exists(ZIP_SHP_PATH):
-        st.error(f"ZIP shapefile not found at:\n`{ZIP_SHP_PATH}`\n\nPlease update ZIP_SHP_PATH in the script.")
-        st.stop()
-    gdf = gpd.read_file(ZIP_SHP_PATH)
-    gdf = gdf.to_crs(epsg=4326)
-    gdf = gdf.rename(columns={"ZCTA5CE20": "zip"})
-    # Simplify geometry for faster rendering
-    gdf["geometry"] = gdf["geometry"].simplify(tolerance=0.01, preserve_topology=True)
-    # Keep only continental US ZIPs (first 2 digits = state FIPS prefix)
-    # ZIP codes starting with known continental state prefixes
-    gdf["statefp2"] = gdf["zip"].str[:2]
-    # We can't perfectly filter ZIPs by state FIPS this way, so we keep all
-    # and let the choropleth only color those with data
-    return gdf
- 
-@st.cache_resource(show_spinner="Loading county shapefile…")
-def load_county_gdf():
-    if not os.path.exists(COUNTY_SHP_PATH):
-        return None
-    gdf = gpd.read_file(COUNTY_SHP_PATH)
-    gdf = gdf.to_crs(epsg=4326)
-    gdf["STATEFP"] = gdf["STATEFP"].astype(str).str.zfill(2)
-    gdf["state_name"] = gdf["STATEFP"].map(STATE_FIPS)
-    gdf = gdf.rename(columns={"NAME": "county_name"})
-    gdf["geometry"] = gdf["geometry"].simplify(tolerance=0.01, preserve_topology=True)
-    return gdf
- 
-@st.cache_resource(show_spinner="Loading state boundaries…")
-def load_state_gdf():
-    # Use naturalearth bundled with geopandas as fallback, or derive from counties
-    try:
-        world = gpd.read_file(gpd.datasets.get_path("naturalearth_lowres"))
-        us = world[world["iso_a3"] == "USA"].copy()
-        return us
-    except Exception:
-        return None
-# ── Aggregation helpers ───────────────────────────────────────────────────────
-def aggregate_by_zip(df):
-    agg = df.groupby("zip").agg(
-        total_donations=("gift_amount", "sum"),
-        num_donors=("constituent_id", "nunique"),
-        avg_gift=("gift_amount", "mean"),
-    ).reset_index()
-    return agg
+        
+    df = pd.read_csv(path)
+    df['Gift Amount'] = pd.to_numeric(df['Gift Amount'], errors='coerce')
+    df['Gift Date'] = pd.to_datetime(df['Gift Date'], errors='coerce')
+    df['Zip Code'] = df['Zip Code'].astype(str).str.zfill(5).str[:5]
+    df['Regions'] = df['Regions'].fillna("Unknown Region")
+    df['Chapters'] = df['Chapters'].fillna("Unknown Chapter")
+    return df
 
-def aggregate_by_state(df):
-    agg = df.groupby("state").agg(
-        total_donations=("gift_amount", "sum"),
-        num_donors=("constituent_id", "nunique"),
-        avg_gift=("gift_amount", "mean"),
-    ).reset_index()
-    return agg
+donations_df = load_donations()
 
-def compute_summary(df):
-    return {
-        "total": df["gift_amount"].sum(),
-        "donors": df["constituent_id"].nunique(),
-        "avg_gift": df["gift_amount"].mean() if len(df) else 0,
-        "records": len(df),
-    }
 
-# ── Map builders ──────────────────────────────────────────────────────────────
-def make_choropleth_color(val, vmin, vmax, palette=None):
-    """
-    Return a hex color from a yellow → red gradient using log scale
-    so mid-range values get visible colors, not just extremes.
-    """
-    if pd.isna(val) or vmax == vmin:
-        return "#f5f5f5"
-
-    # Use log scale to prevent outliers from washing out the gradient
+# --- 2. FOLIUM CHOROPLETH UTILS ---
+def make_choropleth_color(val, vmin, vmax):
+    if pd.isna(val) or vmax == vmin: return "#f5f5f5"
     log_val  = np.log1p(max(val,  0))
     log_vmin = np.log1p(max(vmin, 0))
     log_vmax = np.log1p(max(vmax, 0))
-
-    if log_vmax == log_vmin:
-        return "#f5f5f5"
-
-    ratio = (log_val - log_vmin) / (log_vmax - log_vmin)
-    ratio = max(0.0, min(1.0, float(ratio)))
-
-    # 5-stop gradient: light yellow → yellow → orange → red-orange → deep red
+    if log_vmax == log_vmin: return "#f5f5f5"
+    ratio = max(0.0, min(1.0, float((log_val - log_vmin) / (log_vmax - log_vmin))))
     stops = [
-        (0.00, (255, 249, 196)),   # soft yellow
-        (0.25, (254, 217, 118)),   # yellow
-        (0.50, (253, 141,  60)),   # orange
-        (0.75, (240,  59,  32)),   # red-orange
-        (1.00, (177,   0,  38)),   # deep red
+        (0.00, (255, 249, 196)), (0.25, (254, 217, 118)),
+        (0.50, (253, 141,  60)), (0.75, (240,  59,  32)),
+        (1.00, (177,   0,  38))
     ]
-
     for i in range(len(stops) - 1):
         t0, c0 = stops[i]
         t1, c1 = stops[i + 1]
@@ -253,55 +83,10 @@ def make_choropleth_color(val, vmin, vmax, palette=None):
             g = int(c0[1] + local * (c1[1] - c0[1]))
             b = int(c0[2] + local * (c1[2] - c0[2]))
             return f"#{r:02x}{g:02x}{b:02x}"
-
     return f"#{stops[-1][1][0]:02x}{stops[-1][1][1]:02x}{stops[-1][1][2]:02x}"
 
-def build_zip_map(zip_gdf, donation_agg, center=(39.5, -98.35), zoom=4):
-    """Build folium map with ZIP-level choropleth."""
-    m = folium.Map(
-        location=center,
-        zoom_start=zoom,
-        tiles="cartodbpositron",
-        prefer_canvas=True,
-    )
-
-    # Merge geodata with aggregated donations
-    merged = zip_gdf.merge(donation_agg, on="zip", how="left")
-
-    vmin = donation_agg["total_donations"].min()
-    vmax = donation_agg["total_donations"].max()
-
-    def style_fn(feature):
-        val = feature["properties"].get("total_donations", None)
-        has_data = val is not None and not pd.isna(val)
-        fill = make_choropleth_color(val, vmin, vmax) if has_data else "transparent"
-        return {
-            "fillColor": fill,
-            "fillOpacity": 0.75 if has_data else 0.0,
-            # Hide borders by default; they appear on hover via highlight_fn.
-            "color": "transparent",
-            "weight": 0,
-        }
-
-    def highlight_fn(feature):
-        # On hover: show a black outline and slightly stronger fill opacity.
-        return {"weight": 2, "color": "#000000", "fillOpacity": 0.85}
-
-    folium.GeoJson(
-        merged.__geo_interface__,
-        name="ZIP Codes",
-        style_function=style_fn,
-        highlight_function=highlight_fn,
-        tooltip=folium.GeoJsonTooltip(
-            fields=["zip", "total_donations", "num_donors", "avg_gift"],
-            aliases=["ZIP Code", "Total Donations ($)", "# Donors", "Avg Gift ($)"],
-            localize=True,
-            sticky=True,
-        ),
-    ).add_to(m)
-
-    # Color legend (manual)
-    legend_html = f"""
+def add_legend(m):
+    legend_html = """
     <div style="position:fixed;bottom:30px;left:30px;z-index:1000;background:white;
          padding:12px 16px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);
          font-family:sans-serif;font-size:12px;">
@@ -317,86 +102,139 @@ def build_zip_map(zip_gdf, donation_agg, center=(39.5, -98.35), zoom=4):
     </div>"""
     m.get_root().html.add_child(folium.Element(legend_html))
 
-    folium.LayerControl().add_to(m)
+
+# --- 3. DYNAMIC SHAPEFILE LOADING ---
+@st.cache_data
+def get_map_data(level, df):
+    """
+    Returns the aggressively aggregated geometry for Folium parsing.
+    """
+    if level == "State":
+        gdf = gpd.read_file('./geopandas_visualizations/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
+        gdf = gdf[~gdf['STUSPS'].isin(['AK', 'HI', 'PR', 'GU', 'VI', 'AS', 'MP'])]
+        grouped = df.groupby('State').agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
+        merged = gdf.merge(grouped, left_on='NAME', right_on='State', how='left')
+        hover_col = 'NAME'
+        
+    elif level == "County":
+        gdf = gpd.read_file('./geopandas_visualizations/cb_2018_us_county_500k/cb_2018_us_county_500k.shp').to_crs(epsg=4326)
+        gdf = gdf[~gdf['STATEFP'].isin(['02', '15', '72', '66', '78', '60', '69'])] 
+        
+        fips_to_state = {
+            '01': 'Alabama', '04': 'Arizona', '05': 'Arkansas', '06': 'California',
+            '08': 'Colorado', '09': 'Connecticut', '10': 'Delaware', '11': 'District of Columbia',
+            '12': 'Florida', '13': 'Georgia', '16': 'Idaho', '17': 'Illinois',
+            '18': 'Indiana', '19': 'Iowa', '20': 'Kansas', '21': 'Kentucky', '22': 'Louisiana',
+            '23': 'Maine', '24': 'Maryland', '25': 'Massachusetts', '26': 'Michigan', '27': 'Minnesota',
+            '28': 'Mississippi', '29': 'Missouri', '30': 'Montana', '31': 'Nebraska', '32': 'Nevada',
+            '33': 'New Hampshire', '34': 'New Jersey', '35': 'New Mexico', '36': 'New York',
+            '37': 'North Carolina', '38': 'North Dakota', '39': 'Ohio', '40': 'Oklahoma', '41': 'Oregon',
+            '42': 'Pennsylvania', '44': 'Rhode Island', '45': 'South Carolina', '46': 'South Dakota',
+            '47': 'Tennessee', '48': 'Texas', '49': 'Utah', '50': 'Vermont', '51': 'Virginia',
+            '53': 'Washington', '54': 'West Virginia', '55': 'Wisconsin', '56': 'Wyoming'
+        }
+        gdf['State_Name'] = gdf['STATEFP'].map(fips_to_state)
+        
+        grouped = df.groupby(['State', 'County']).agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
+        merged = gdf.merge(grouped, left_on=['State_Name', 'NAME'], right_on=['State', 'County'], how='left')
+        
+        merged['Hover_Label'] = merged['NAME'] + ', ' + merged['State_Name']
+        hover_col = 'Hover_Label'
+        
+    elif level == "ZIP Code":
+        gdf = gpd.read_file('./geopandas_visualizations/tl_2025_us_zcta520/tl_2025_us_zcta520.shp').to_crs(epsg=4326)
+        gdf['ZCTA5CE20'] = gdf['ZCTA5CE20'].astype(str).str.zfill(5)
+        
+        states_to_drop = ['Alaska', 'Hawaii', 'Puerto Rico', 'Guam', 'Virgin Islands', 'American Samoa', 'Northern Mariana Islands']
+        continental_df = df[~df['State'].isin(states_to_drop)]
+        
+        grouped = continental_df.groupby('Zip Code').agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
+        merged = gdf.merge(grouped, left_on='ZCTA5CE20', right_on='Zip Code', how='inner')
+        hover_col = 'Zip Code'
+        
+    elif level in ["Chapter", "Region"]:
+        gdf = gpd.read_file('./geopandas_visualizations/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
+        gdf = gdf[~gdf['STUSPS'].isin(['AK', 'HI', 'PR', 'GU', 'VI', 'AS', 'MP'])]
+        
+        try:
+            mapping_df = pd.read_csv('state_chapter_region.csv')
+        except FileNotFoundError:
+            mapping_df = df[['State', 'Regions', 'Chapters']].drop_duplicates().dropna(subset=['State'])
+            
+        mapped_gdf = gdf.merge(mapping_df, left_on='NAME', right_on='State', how='inner')
+        
+        dissolve_col = 'Chapters' if level == "Chapter" else 'Regions'
+        gdf_dissolved = mapped_gdf.dissolve(by=dissolve_col).reset_index()
+        
+        group_col = 'Chapters' if level == "Chapter" else 'Regions'
+        grouped = df.groupby(group_col).agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
+        
+        merged = gdf_dissolved.merge(grouped, left_on=dissolve_col, right_on=group_col, how='left')
+        hover_col = dissolve_col
+
+
+    # Simplify complex geometries for UI speed
+    if 'geometry' in merged.columns and level in ["State", "Chapter", "Region", "County"]:
+        merged['geometry'] = merged['geometry'].simplify(tolerance=0.01, preserve_topology=True)
+    elif 'geometry' in merged.columns and level == "ZIP Code":
+        merged['geometry'] = merged['geometry'].simplify(tolerance=0.04, preserve_topology=True)
+
+    if level != "ZIP Code":
+        merged['Total_Amount'] = merged['Total_Amount'].fillna(0)
+        merged['Donor_Count'] = merged['Donor_Count'].fillna(0)
+        
+    return merged, hover_col
+
+def render_folium_map(merged_gdf, hover_col):
+    m = folium.Map(location=[39.5, -98.35], zoom_start=4, tiles="cartodbpositron", prefer_canvas=True)
+
+    if merged_gdf.empty:
+        return m
+
+    # Remove totally empty columns or fully NaNs inside Total_Amount to limit visual bugs
+    vmin = merged_gdf["Total_Amount"].min() if not merged_gdf["Total_Amount"].isna().all() else 0
+    vmax = merged_gdf["Total_Amount"].max() if not merged_gdf["Total_Amount"].isna().all() else 0
+
+    def style_fn(feature):
+        val = feature["properties"].get("Total_Amount", None)
+        has_data = val is not None and not pd.isna(val)
+        return {
+            "fillColor": make_choropleth_color(val, vmin, vmax) if has_data else "transparent",
+            "fillOpacity": 0.75 if has_data else 0.0,
+            "color": "#94a3b8" if hover_col != "Zip Code" else "transparent",
+            "weight": 1 if hover_col != "Zip Code" else 0,
+        }
+        
+    folium.GeoJson(
+        merged_gdf.__geo_interface__,
+        name="Map Data",
+        style_function=style_fn,
+        highlight_function=lambda x: {"weight": 2, "color": "#000000", "fillOpacity": 0.85},
+        tooltip=folium.GeoJsonTooltip(
+            fields=[hover_col, "Total_Amount", "Donor_Count", "Avg_Gift"], 
+            aliases=["Name", "Donations ($)", "Donors", "Avg Gift ($)"], 
+            localize=True, 
+            sticky=True
+        ),
+    ).add_to(m)
+    
+    add_legend(m)
     return m
 
-def build_state_outline_map(center=(39.5, -98.35), zoom=4):
-    """Minimal base map with just tile + placeholder message."""
-    m = folium.Map(
-        location=center,
-        zoom_start=zoom,
-        tiles="cartodbpositron",
-    )
-    return m
 
-# ── Sidebar ───────────────────────────────────────────────────────────────────
-def render_sidebar():
-    with st.sidebar:
-        st.markdown("## 🗺️ Donor Intelligence")
-        st.markdown("---")
-
-        # Map level selector
-        st.markdown('<div class="section-header">Map Level</div>', unsafe_allow_html=True)
-        map_level = st.radio(
-            "Geographic level",
-            ["State", "County", "ZIP"],
-            index=2,
-            label_visibility="collapsed",
-        )
-
-        st.markdown("---")
-
-        # ── LOCATION FILTERS (placeholder) ───────────────────────────────
-        st.markdown('<div class="section-header">📍 Location Filters</div>', unsafe_allow_html=True)
-        st.caption("Placeholder – not yet wired")
-
-        st.multiselect("State", options=["(all states)"], default=[], disabled=True, key="ph_state")
-        st.multiselect("Chapter / Region", options=[], default=[], disabled=True, key="ph_chapter")
-        st.text_input("ZIP Code Search", placeholder="e.g. 90274", disabled=True, key="ph_zip")
-        st.multiselect("County", options=[], default=[], disabled=True, key="ph_county")
-        st.toggle("Show Strategic Regions", value=False, disabled=True, key="ph_strategic")
-
-        st.markdown("---")
-
-        # ── DONATION FILTERS (placeholder) ───────────────────────────────
-        st.markdown('<div class="section-header">Donation Filters</div>', unsafe_allow_html=True)
-        st.caption("🔜 Placeholder – not yet wired")
-
-        st.selectbox("Min Gift Amount", ["Any", "≥ $100", "≥ $500", "≥ $1,000", "≥ $5,000"],
-                     disabled=True, key="ph_mingift")
-        st.slider("Custom Gift Range ($)", 0, 50000, (0, 50000), disabled=True, key="ph_range")
-
-        st.markdown("---")
-
-        # ── TIME FILTERS (placeholder) ────────────────────────────────────
-        st.markdown('<div class="section-header">Time Filters</div>', unsafe_allow_html=True)
-        st.caption("Placeholder – not yet wired")
-
-        st.multiselect("Year", options=[], default=[], disabled=True, key="ph_year")
-        st.multiselect("Month", options=[], default=[], disabled=True, key="ph_month")
-
-        st.markdown("---")
-
-        # ── EVENT FILTERS (placeholder) ───────────────────────────────────
-        st.markdown('<div class="section-header">Event-Based Filter</div>', unsafe_allow_html=True)
-        st.caption("Placeholder – not yet wired")
-
-        st.date_input("Event Date", disabled=True, key="ph_eventdate")
-        st.text_input("Event Location", placeholder="City, State", disabled=True, key="ph_eventloc")
-
-        st.markdown("---")
-        st.caption("Filters will auto-populate once data is connected.")
-
-    return map_level
-
-# ── Metric cards ──────────────────────────────────────────────────────────────
-def render_metrics(summary):
+# --- 4. METRIC CARDS ---
+def render_metrics(df):
+    total = df["Gift Amount"].sum()
+    donors = df["Constituent ID"].nunique()
+    avg_gift = df["Gift Amount"].mean() if len(df) else 0
+    records = len(df)
+    
     cols = st.columns(4)
     cards = [
-        ("Total Donations", f"${summary['total']:,.2f}"),
-        ("# Donors", f"{summary['donors']:,}"),
-        ("Avg Gift", f"${summary['avg_gift']:,.2f}"),
-        ("Records", f"{summary['records']:,}"),
+        ("Total Donations", f"${total:,.2f}"),
+        ("# Donors", f"{donors:,}"),
+        ("Avg Gift", f"${avg_gift:,.2f}"),
+        ("Records", f"{records:,}"),
     ]
     for col, (label, value) in zip(cols, cards):
         col.markdown(f"""
@@ -405,78 +243,109 @@ def render_metrics(summary):
           <div class="metric-value">{value}</div>
         </div>""", unsafe_allow_html=True)
 
-# ── Main app ──────────────────────────────────────────────────────────────────
+
+# --- MAIN ---
 def main():
-    map_level = render_sidebar()
-
     st.title("Donor & Wealth Geographic Intelligence")
-    st.markdown(f"**Map Level:** {map_level} &nbsp;|&nbsp; Showing sample donation data")
+    
+    st.sidebar.header("1. Choose View Level")
+    view_level = st.sidebar.selectbox(
+        "Select Map Level:",
+        ["County", "State", "ZIP Code", "Chapter", "Region"]
+    )
 
-    # Load data
-    donations = load_donations()
-    summary = compute_summary(donations)
+    st.sidebar.header("2. Data Filters")
+    donor_category = st.sidebar.radio("Donor Category:", ("Moving Day Donors ($100+)", "All Donors ($1000+)"))
 
-    # Metrics row
-    render_metrics(summary)
+    min_date = donations_df['Gift Date'].min()
+    max_date = donations_df['Gift Date'].max()
+    
+    # Handle NaN dates safely for widget
+    if pd.isna(min_date): min_date = datetime.date(2000, 1, 1)
+    else: min_date = min_date.date()
+    if pd.isna(max_date): max_date = datetime.date.today()
+    else: max_date = max_date.date()
+
+    date_range = st.sidebar.date_input("Gift Date Range:", value=(min_date, max_date), min_value=min_date, max_value=max_date)
+
+    if 'Regions' in donations_df.columns:
+        selected_regions = st.sidebar.multiselect("Filter by Regions:", options=sorted(donations_df['Regions'].dropna().unique()))
+    else: selected_regions = []
+    
+    if 'Chapters' in donations_df.columns:
+        selected_chapters = st.sidebar.multiselect("Filter by Chapters:", options=sorted(donations_df['Chapters'].dropna().unique()))
+    else: selected_chapters = []
+
+    # APPLY DATA FILTERS
+    filtered_df = donations_df.copy()
+
+    if len(date_range) == 2:
+        start_dt = pd.to_datetime(date_range[0])
+        end_dt = pd.to_datetime(date_range[1])
+        filtered_df = filtered_df[(filtered_df['Gift Date'] >= start_dt) & 
+                                  (filtered_df['Gift Date'] <= end_dt)]
+
+    if donor_category == "Moving Day Donors ($100+)":
+        filtered_df = filtered_df[filtered_df['Gift Amount'] >= 100]
+    else:
+        filtered_df = filtered_df[filtered_df['Gift Amount'] >= 1000]
+
+    if selected_regions:
+        filtered_df = filtered_df[filtered_df['Regions'].isin(selected_regions)]
+    if selected_chapters:
+        filtered_df = filtered_df[filtered_df['Chapters'].isin(selected_chapters)]
+
+    # Dynamic metrics display
+    st.markdown(f"**Map Level:** {view_level} &nbsp;|&nbsp; Category: **{donor_category}**")
+    render_metrics(filtered_df)
     st.markdown("---")
 
-    # ── Map rendering ─────────────────────────────────────────────────────
     col_map, col_info = st.columns([4, 1])
 
     with col_map:
-        if map_level == "ZIP":
-            with st.spinner("Rendering ZIP-level map…"):
-                zip_gdf = load_zip_gdf()
-                donation_agg = aggregate_by_zip(donations)
-                folium_map = build_zip_map(zip_gdf, donation_agg)
-
-            st_folium(
-                folium_map,
-                use_container_width=True,
-                height=620,
-                returned_objects=[],
-            )
-
-        elif map_level == "County":
-            st.info("County-level choropleth coming soon. Load the county shapefile and aggregate by county FIPS.", icon="🏗️")
-            county_gdf = load_county_gdf()
-            if county_gdf is not None:
-                m = folium.Map(location=[39.5, -98.35], zoom_start=4, tiles="cartodbpositron")
-                folium.GeoJson(
-                    county_gdf[county_gdf["STATEFP"].isin(CONTINENTAL_FIPS)].__geo_interface__,
-                    name="Counties",
-                    style_function=lambda x: {"color": "#94a3b8", "weight": 0.5, "fillOpacity": 0},
-                    tooltip=folium.GeoJsonTooltip(fields=["county_name", "state_name"],
-                                                   aliases=["County", "State"]),
-                ).add_to(m)
-                st_folium(m, use_container_width=True, height=620, returned_objects=[])
-
-        else:  # State level
-            st.info("State-level choropleth will use aggregated donation totals per state.", icon="🏗️")
-            m = folium.Map(location=[39.5, -98.35], zoom_start=4, tiles="cartodbpositron")
-            st_folium(m, use_container_width=True, height=620, returned_objects=[])
+        with st.spinner(f"Rendering {view_level}-level map… (Folium)"):
+            map_data, hover_name_col = get_map_data(view_level, filtered_df)
+            folium_map = render_folium_map(map_data, hover_name_col)
+            
+        st_folium(folium_map, width='stretch', height=620, returned_objects=[])
 
     with col_info:
-        st.markdown("#### Top ZIPs")
-        agg = aggregate_by_zip(donations).sort_values("total_donations", ascending=False)
-        for _, row in agg.head(8).iterrows():
-            st.markdown(f"""
-            <div style="padding:8px;margin-bottom:6px;background:#f1f5f9;border-radius:6px;font-size:13px;">
-              <b>{row['zip']}</b><br/>
-              <span style="color:#2563eb;">${row['total_donations']:,.0f}</span>
-              &nbsp;·&nbsp; {int(row['num_donors'])} donor(s)
-            </div>""", unsafe_allow_html=True)
-
+        st.markdown(f"#### Top {view_level}s")
+        group_col = ""
+        if view_level == "ZIP Code": group_col = "Zip Code"
+        elif view_level == "Chapter": group_col = "Chapters" 
+        elif view_level == "Region": group_col = "Regions"
+        elif view_level == "State": group_col = "State"
+        elif view_level == "County": group_col = "County"
+        
+        if group_col and group_col in filtered_df.columns:
+            agg = filtered_df.groupby(group_col).agg(total=("Gift Amount", "sum"), num=("Constituent ID", "nunique")).sort_values("total", ascending=False)
+            for idx, row in agg.head(8).iterrows():
+                st.markdown(f"""
+                <div style="padding:8px;margin-bottom:6px;background:#f1f5f9;border-radius:6px;font-size:13px;">
+                  <b style="color:#2563eb;">{idx}</b><br/>
+                  <span style="color:#2563eb;">${row['total']:,.0f} &nbsp;·&nbsp; {int(row['num'])} donor(s)</span>
+                </div>""", unsafe_allow_html=True)
+                
         st.markdown("#### Strategic Score")
         st.markdown("""
         <div style="background:#fef9c3;padding:10px;border-radius:6px;font-size:12px;color:#713f12;">
         Strategic region detection (high wealth + low donations) will appear here once wealth data is connected.
         </div>""", unsafe_allow_html=True)
 
-    # ── Data preview ──────────────────────────────────────────────────────
+    # VIEW RAW DATA & EXPORTS
+    st.markdown("---")
+    st.markdown("### 📥 Export Filtered Data")
+    if not filtered_df.empty:
+        cols_to_export = [c for c in ['Constituent ID', 'Zip Code', 'city', 'State', 'Regions', 'Chapters'] if c in filtered_df.columns]
+        export_df = filtered_df[cols_to_export].drop_duplicates()
+        csv = export_df.to_csv(index=False).encode('utf-8')
+        st.download_button("Download Constituent IDs (CSV)", data=csv, file_name=f'filtered_ids_{view_level.replace(" ", "_")}.csv', mime='text/csv')
+    else:
+        st.warning("No data available to export.")
+        
     with st.expander("Raw Donation Data Preview", expanded=False):
-        st.dataframe(donations, use_container_width=True)
-
+        st.dataframe(filtered_df.head(1000), width='stretch')
 
 if __name__ == "__main__":
     main()
