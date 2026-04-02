@@ -112,7 +112,7 @@ def get_map_data(level, df):
     if level == "State":
         gdf = gpd.read_file('./geopandas_visualizations/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
         gdf = gdf[~gdf['STUSPS'].isin(['AK', 'HI', 'PR', 'GU', 'VI', 'AS', 'MP'])]
-        grouped = df.groupby('State').agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique')).reset_index()
+        grouped = df.groupby('State').agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
         merged = gdf.merge(grouped, left_on='NAME', right_on='State', how='left')
         hover_col = 'NAME'
         
@@ -135,7 +135,7 @@ def get_map_data(level, df):
         }
         gdf['State_Name'] = gdf['STATEFP'].map(fips_to_state)
         
-        grouped = df.groupby(['State', 'county']).agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique')).reset_index()
+        grouped = df.groupby(['State', 'county']).agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
         merged = gdf.merge(grouped, left_on=['State_Name', 'NAME'], right_on=['State', 'county'], how='left')
         
         merged['Hover_Label'] = merged['NAME'] + ', ' + merged['State_Name']
@@ -148,7 +148,7 @@ def get_map_data(level, df):
         states_to_drop = ['Alaska', 'Hawaii', 'Puerto Rico', 'Guam', 'Virgin Islands', 'American Samoa', 'Northern Mariana Islands']
         continental_df = df[~df['State'].isin(states_to_drop)]
         
-        grouped = continental_df.groupby('Zip Code').agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique')).reset_index()
+        grouped = continental_df.groupby('Zip Code').agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
         merged = gdf.merge(grouped, left_on='ZCTA5CE20', right_on='Zip Code', how='inner')
         hover_col = 'Zip Code'
         
@@ -167,7 +167,7 @@ def get_map_data(level, df):
         gdf_dissolved = mapped_gdf.dissolve(by=dissolve_col).reset_index()
         
         group_col = 'Chapters' if level == "Chapter" else 'Regions'
-        grouped = df.groupby(group_col).agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique')).reset_index()
+        grouped = df.groupby(group_col).agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
         
         merged = gdf_dissolved.merge(grouped, left_on=dissolve_col, right_on=group_col, how='left')
         hover_col = dissolve_col
@@ -211,8 +211,8 @@ def render_folium_map(merged_gdf, hover_col):
         style_function=style_fn,
         highlight_function=lambda x: {"weight": 2, "color": "#000000", "fillOpacity": 0.85},
         tooltip=folium.GeoJsonTooltip(
-            fields=[hover_col, "Total_Amount", "Donor_Count"], 
-            aliases=["Name", "Donations ($)", "Donors"], 
+            fields=[hover_col, "Total_Amount", "Donor_Count", "Avg_Gift"], 
+            aliases=["Name", "Donations ($)", "Donors", "Avg Gift ($)"], 
             localize=True, 
             sticky=True
         ),
