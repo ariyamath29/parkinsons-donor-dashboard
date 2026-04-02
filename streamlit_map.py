@@ -135,8 +135,8 @@ def get_map_data(level, df):
         }
         gdf['State_Name'] = gdf['STATEFP'].map(fips_to_state)
         
-        grouped = df.groupby(['State', 'county']).agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
-        merged = gdf.merge(grouped, left_on=['State_Name', 'NAME'], right_on=['State', 'county'], how='left')
+        grouped = df.groupby(['State', 'County']).agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
+        merged = gdf.merge(grouped, left_on=['State_Name', 'NAME'], right_on=['State', 'County'], how='left')
         
         merged['Hover_Label'] = merged['NAME'] + ', ' + merged['State_Name']
         hover_col = 'Hover_Label'
@@ -316,7 +316,7 @@ def main():
         elif view_level == "Chapter": group_col = "Chapters" 
         elif view_level == "Region": group_col = "Regions"
         elif view_level == "State": group_col = "State"
-        elif view_level == "County": group_col = "county"
+        elif view_level == "County": group_col = "County"
         
         if group_col and group_col in filtered_df.columns:
             agg = filtered_df.groupby(group_col).agg(total=("Gift Amount", "sum"), num=("Constituent ID", "nunique")).sort_values("total", ascending=False)
