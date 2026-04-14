@@ -14,13 +14,8 @@ from streamlit_folium import st_folium
 import os
 import datetime
 
-# ── Page config ──────────────────────────────────────────────────────────────
-st.set_page_config(
-    page_title="Donor Geographic Intelligence",
-    page_icon="🗺️",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ── Custom CSS ────────────────────────────────────────────────────────────────
 st.markdown("""
@@ -45,7 +40,7 @@ st.markdown("""
 # --- 1. LOAD CORE DATA ---
 @st.cache_data(show_spinner="Loading donation data…")
 def load_donations():
-    path = 'valid_donation_us_50states_only.csv'
+    path = os.path.join(BASE_DIR, 'valid_donation_us_50states_only.csv')
     if not os.path.exists(path):
         st.error(f"Donation file not found: `{path}`")
         st.stop()
@@ -110,14 +105,16 @@ def get_map_data(level, df):
     Returns the aggressively aggregated geometry for Folium parsing.
     """
     if level == "State":
-        gdf = gpd.read_file('./shapefiles/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
+        shp_path = os.path.join(BASE_DIR, 'shapefiles', 'tl_2025_us_state', 'tl_2025_us_state.shp')
+        gdf = gpd.read_file(shp_path).to_crs(epsg=4326)
         gdf = gdf[~gdf['STUSPS'].isin(['AK', 'HI', 'PR', 'GU', 'VI', 'AS', 'MP'])]
         grouped = df.groupby('State').agg(Total_Amount=('Gift Amount', 'sum'), Donor_Count=('Constituent ID', 'nunique'), Avg_Gift=('Gift Amount', 'mean')).reset_index()
         merged = gdf.merge(grouped, left_on='NAME', right_on='State', how='left')
         hover_col = 'NAME'
         
     elif level == "County":
-        gdf = gpd.read_file('./shapefiles/cb_2018_us_county_500k/cb_2018_us_county_500k.shp').to_crs(epsg=4326)
+        shp_path = os.path.join(BASE_DIR, 'shapefiles', 'cb_2018_us_county_500k', 'cb_2018_us_county_500k.shp')
+        gdf = gpd.read_file(shp_path).to_crs(epsg=4326)
         gdf = gdf[~gdf['STATEFP'].isin(['02', '15', '72', '66', '78', '60', '69'])] 
         
         fips_to_state = {
@@ -142,7 +139,8 @@ def get_map_data(level, df):
         hover_col = 'Hover_Label'
         
     elif level == "ZIP Code":
-        gdf = gpd.read_file('./shapefiles/tl_2025_us_zcta520/tl_2025_us_zcta520.shp').to_crs(epsg=4326)
+        pq_path = os.path.join(BASE_DIR, 'geopandas_visualizations', 'zipcode_data', 'tl_2025_us_zcta520.parquet')
+        gdf = gpd.read_parquet(pq_path).to_crs(epsg=4326)
         gdf['ZCTA5CE20'] = gdf['ZCTA5CE20'].astype(str).str.zfill(5)
         
         states_to_drop = ['Alaska', 'Hawaii', 'Puerto Rico', 'Guam', 'Virgin Islands', 'American Samoa', 'Northern Mariana Islands']
@@ -153,11 +151,12 @@ def get_map_data(level, df):
         hover_col = 'Zip Code'
         
     elif level in ["Chapter", "Region"]:
-        gdf = gpd.read_file('./shapefiles/tl_2025_us_state/tl_2025_us_state.shp').to_crs(epsg=4326)
+        shp_path = os.path.join(BASE_DIR, 'shapefiles', 'tl_2025_us_state', 'tl_2025_us_state.shp')
+        gdf = gpd.read_file(shp_path).to_crs(epsg=4326)
         gdf = gdf[~gdf['STUSPS'].isin(['AK', 'HI', 'PR', 'GU', 'VI', 'AS', 'MP'])]
         
         try:
-            mapping_df = pd.read_csv('state_chapter_region.csv')
+            mapping_df = pd.read_csv(os.path.join(BASE_DIR, 'state_chapter_region.csv'))
         except FileNotFoundError:
             mapping_df = df[['State', 'Regions', 'Chapters']].drop_duplicates().dropna(subset=['State'])
             
@@ -245,7 +244,7 @@ def render_metrics(df):
 
 
 # --- MAIN ---
-def main():
+def show_map():
     st.title("Donor & Wealth Geographic Intelligence")
     
     st.sidebar.header("1. Choose View Level")
@@ -348,4 +347,10 @@ def main():
         st.dataframe(filtered_df.head(1000), width='stretch')
 
 if __name__ == "__main__":
-    main()
+    st.set_page_config(
+        page_title="Donor Geographic Intelligence",
+        page_icon="🗺️",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+    show_map()

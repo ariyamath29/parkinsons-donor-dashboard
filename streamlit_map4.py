@@ -15,6 +15,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import streamlit as st
+import streamlit_map
 
 warnings.filterwarnings("ignore")
 
@@ -159,13 +160,14 @@ st.markdown("""
 
 df_raw = load_data()
 
-tab_a, tab_b, tab_c = st.tabs(["Interactive Map", "Donation Data"])
+tab_a, tab_b, tab_c = st.tabs(["Interactive Map", "Donation Data", "Strategy"])
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB A — Interactive Map 
 # ══════════════════════════════════════════════════════════════════════════════
 with tab_a:
     st.header("Interactive Map")
+    streamlit_map.show_map()
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB B — Data Analysis
