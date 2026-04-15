@@ -160,7 +160,7 @@ st.markdown("""
 
 df_raw = load_data()
 
-tab_a, tab_b, tab_c = st.tabs(["Interactive Map", "Donation Data", "Strategy"])
+tab_a, tab_b, tab_c, tab_d, tab_e = st.tabs(["Interactive Map", "Donation Data", "Donation Strategy", "Update Data", "Export Data"])
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB A — Interactive Map 
@@ -550,3 +550,175 @@ with tab_b:
 
 with tab_c:
     st.header("Strategy")
+    
+    
+# ══════════════════════════════════════════════════════════════════════════════
+# TAB D — Updating Data
+# ══════════════════════════════════════════════════════════════════════════════
+
+
+with tab_d:
+    #updating data / prompting
+    from neon_functions import getengine
+    engine = getengine()
+    
+    st.header("Updating Data")
+    option = st.radio("Choose a Data Source to Update",
+                      ['Donations', 'Moving Day Events', 'Census Wealth Data', 'Data Reset'])
+    
+    if option == "Donations":
+        st.subheader("Add New Donations")
+        
+        #instructions
+        doc_url = "https://docs.google.com/document/d/1CkC4BRBXaLmezn4bSRgH4yAzmr82E-ZqJOF1E_VK5RA/edit?tab=t.7zppexdivll4"
+        st.link_button("Instructions + Example File", doc_url)
+        #file drop
+        st.markdown('##### File Drop')
+        donation_file = st.file_uploader("Upload New Donation Data", type = ["csv"])
+        
+        if st.button("Update Neon Database"):
+            if donation_file:
+                
+                #conversion to correct format (use clean_donation_data.py)
+                #imports
+                from neon_functions import update_donation_table, get_table
+                #access zipcode table + chapters
+                zip_df = get_table(engine, "all_zipcodes_table")
+                chap_df = get_table(engine, "chapters_regions_table")
+                
+                #script to clean given df
+                from clean_donation_data import us_mainland_data_only
+                new_df = us_mainland_data_only(donation_file, zip_df, chap_df)
+                
+                
+                #combine new + existing
+                did_update = update_donation_table(engine, "donation_table", new_df)
+                if did_update:
+                    st.success("Database updated successfully!")
+                    #display the first 10 rows of our wealth dataset
+                    st.markdown('##### Preview of Donation Table in Neon')
+                    dt = "donation_table"
+                    temp_df = pd.read_sql(f"SELECT * FROM {dt} LIMIT 25", engine)
+                    st.dataframe(temp_df)
+                    
+                    #TODO
+                    #UPDATE TARGET METRIC
+                else:
+                    st.error("Database NOT updated -- check file format")
+            else:
+                st.error("Please upload a new donation file before updating.")
+            
+        
+    elif option == "Moving Day Events":
+        st.subheader("Add New Moving Day Events")
+        
+        #csv file --> run cleaning script
+        from neon_functions import update_event_table, get_table
+        from cleaning_events import clean_events_df
+        
+        st.markdown('#### Use CSV Drop')
+        events_file = st.file_uploader("Upload New Moving Day Events", type = ["csv"])
+        
+        st.markdown('##### Click Here to Update Neon')
+        if st.button("Update Neon Database"):
+            if events_file:
+                
+                #cleaning script of new file
+                new_df = clean_events_df(events_file)
+                
+                #combine new + existing
+                did_update = update_event_table(engine, "events_table", new_df)
+                if did_update:
+                    st.success("Database updated successfully!")
+                    #display the first 10 rows of our wealth dataset
+                    st.markdown('##### Preview of Events Table in Neon')
+                    et = "events_table"
+                    temp_df = pd.read_sql(f"SELECT * FROM {et} LIMIT 25", engine)
+                    st.dataframe(temp_df)
+                    
+                    #TODO --> update target metric
+                else:
+                    st.error("Database NOT updated -- check file format")
+            else:
+                st.error("Please update a new events file before updating")
+        
+        #two options... w/ csv file or by inputting manually
+        st.markdown('#### Input New Moving Day Event Manually')
+            
+        
+        
+        
+    
+    elif option == "Census Wealth Data":
+        st.subheader("Update Census Wealth Data")
+        
+        #imports
+        from neon_functions import update_wealth_table
+        from update_wealth_data import get_edu_df, get_pov_df, get_housing_df, get_income_df
+        
+        #Link to Google Document + photo
+        doc_url = 'https://docs.google.com/document/d/1CkC4BRBXaLmezn4bSRgH4yAzmr82E-ZqJOF1E_VK5RA/edit?usp=sharing'
+        st.link_button("Instructions + Census Table Links", doc_url)
+        
+        st.markdown('##### File Drops')
+        #drop CSV for income
+        income_file = st.file_uploader("Upload Income Table (S1901)", type = ["csv"])
+        #drop CSV for education
+        education_file = st.file_uploader("Upload Education Table (S1501)", type = ["csv"])
+        #drop CSV for employment
+        employment_file = st.file_uploader("Upload Employment Table (S1701)", type = ["csv"])
+        #drop CSV for housing
+        housing_file = st.file_uploader("Upload Housing Table (S2503)", type = ["csv"])
+        
+        #button to upload the neon database + check
+        st.markdown('##### Click Here to Update Neon')
+        if st.button("Update Neon Database"):
+            if all(['income_file', 'education_file', 'employment_file', 'housing_file']):
+                #get dataframes from files
+                inc_df = get_income_df(income_file)
+                edu_df = get_edu_df(education_file)
+                pov_df = get_pov_df(employment_file)
+                hp_df = get_housing_df(housing_file)
+                did_update = update_wealth_table(edu_df, pov_df, hp_df, inc_df, engine)
+                if did_update:
+                    st.success("Database updated successfully!")
+                    
+                    #TODO 
+                    #re-run calculate wealth score metric + add to table
+                    #pulls from calculate_wealth_score.py --> have a loading bar
+                    #gives a success text when done
+                    
+                    #prompt rerun of XGboost strategy metric (strategy.py)
+                    #loading screen while running
+                    #add to outreach data table - zip + outreach_score
+                    #save to neon
+                    #give a success prompt when done
+                    
+                    #display the first 10 rows of our wealth dataset
+                    st.markdown('##### Preview of Wealth Table in Neon')
+                    wealth_table = "wealth_table"
+                    temp_df = pd.read_sql(f"SELECT * FROM {wealth_table} LIMIT 25", engine)
+                    st.dataframe(temp_df)
+                    
+                else:
+                    st.error("Database NOT updated - check file format")
+            else:
+                st.error("Please Upload all 4 files before updating.")
+        
+                   
+    elif option == "Data Reset":
+        #here
+        st.subheader('temp')
+        
+        #option to return to most recent back up
+        #first back up is the version we give it to them with
+        
+        
+        #option to full reset / empty the database (have like 3 warnings here)
+# ══════════════════════════════════════════════════════════════════════════════
+# TAB E — Exporting Data
+# ══════════════════════════════════════════════════════════════════════════════
+
+with tab_e:
+    #exporting data
+    st.header("Exporting Data")

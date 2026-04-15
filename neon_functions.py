@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Apr  2 11:08:46 2026
+
+@author: emersonfrost
+"""
+
+#functions for neon (update table... access... etc.)
+
+#imports
+from sqlalchemy import create_engine
+from sqlalchemy import text
+import pandas as pd
+import numpy as np
+from update_wealth_data import get_edu_df, get_pov_df, get_housing_df, get_income_df
+
+#connection string
+connection_string = "postgresql://neondb_owner:npg_Z7JzTAO2xCGR@ep-polished-firefly-am4k7m5f.c-5.us-east-1.aws.neon.tech/neondb?sslmode=require"
+
+#engine setup
+_engine = None
+def getengine():
+    global _engine
+    if _engine is None:
+        _engine = create_engine(connection_string)
+    return _engine
+
+
+#TABLE GETTER
+def get_table(engine, name):
+    df = pd.read_sql(f"SELECT * FROM {name}", engine)
+    return df
+
+#updating current donation data with
+def update_donation_table(engine, name, new_df):
+    #adding a new csv to the data warehouse
+    
+    #existing
+    df = pd.read_sql(f"SELECT * FROM {name}", engine)
+    
+    #check shape
+    is_valid = True
+    if ((new_df.shape[1] == df.shape[1]) and (not new_df.isna().any().any())):
+        comb = pd.concat([new_df, df], axis = 0)
+    else:
+        is_valid = False
+    
+    #then update neon
+    if is_valid:
+        comb.to_sql("donation_table", engine, if_exists = 'replace', index = False)
+    #return whether or not it updated
+    return is_valid
+
+#updating wealth table
+def update_wealth_table(edu_df, pov_df, hp_df, inc_df, engine):
+    #combining the 4 dataframes to 1 (using merge)
+    comb = pd.merge(inc_df, edu_df, on = ['GEO_ID', 'NAME'], how = 'left')
+    comb2 = pd.merge(comb, pov_df, on = ['GEO_ID', 'NAME'], how = 'left')
+    merged_df = pd.merge(comb2, hp_df, on = ['GEO_ID', 'NAME'], how = 'left')
+    
+    #correct number of columns and no nans
+    is_valid = (merged_df.shape[1] == 34) and (not merged_df.isna().any().any())
+    if is_valid:
+        #update neon table
+        merged_df.to_sql("wealth_table", engine, if_exists = 'replace', index = False)
+    
+    #return a boolean
+    return is_valid
+    
+#updating moving day events table
+def update_event_table(engine, name, new_df):
+    #existing 
+    df = pd.read_sql(f"SELECT * FROM {name}", engine)
+    
+    #check shape
+    is_valid = True
+    if ((new_df.shape[1] == df.shape[1]) and (not new_df.isna().any().any())):
+        comb = pd.concat([new_df, df], axis = 0)
+    else:
+        is_valid = False
+        
+    #updating neon
+    if is_valid:
+        comb.to_sql("events_table", engine, if_exists = 'replace', index = False)
+        
+    return is_valid
+    
+
+
+'''
+#Testing update feature
+edu_df = get_edu_df('/Users/emersonfrost/Desktop/bkind/spring_2026/data/edu_attainment/edu_att.csv')
+pov_df = get_pov_df('/Users/emersonfrost/Desktop/bkind/spring_2026/data/poverty_data/pov_and_emp_data.csv')
+hp_df = get_housing_df('/Users/emersonfrost/Desktop/bkind/spring_2026/data/house_price_data/housing_data.csv')
+inc_df = get_income_df('/Users/emersonfrost/Desktop/bkind/spring_2026/data/wealth_data/national_wealth_data.csv')
+
+
+engine = getengine()
+
+
+og_df = pd.read_csv('/Users/emersonfrost/Desktop/bkind/spring_2026/src/correct_wealth_table.csv')
+print(og_df.shape)
+print(og_df.head(5))
+
+#now the one pulled from neon
+update_wealth_table(edu_df, pov_df, hp_df, inc_df, engine)
+wealth_table = "wealth_table"
+df = pd.read_sql(f"SELECT * FROM {wealth_table} LIMIT 5", engine)
+print(df.shape)
+'''
+
+
+
+#access moving day dataa
+#need an update moving day data
+#access wealth data (download as a csv of mine + gavins)
+#update wealth data (create a pipeline to make csv w/ same data)
+    #in this pipeline also calculates wealth metric
+    
+    #target strategy metric is elsewhere (called in the app)
+    
+#want the ability to SAVE current format... so like if we need to reset the table
+#because we input bad data we can go back to this version (backups)
+
+
+
