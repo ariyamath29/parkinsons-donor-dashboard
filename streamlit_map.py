@@ -36,24 +36,39 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+#import a few functions from neon_functions
+from neon_functions import get_table, getengine
 
 # --- 1. LOAD CORE DATA ---
+#editing this --> to draw from neon instead of csv
+if "donation_version" not in st.session_state:
+    st.session_state.donation_version = 0
 @st.cache_data(show_spinner="Loading donation data…")
-def load_donations():
+def load_donations(version):
+    
+    #commenting out old version
+    '''
     path = os.path.join(BASE_DIR, 'valid_donation_us_50states_only.csv')
     if not os.path.exists(path):
         st.error(f"Donation file not found: `{path}`")
-        st.stop()
-        
+        st.stop()   
     df = pd.read_csv(path)
+    '''
+    #new section that connects to neon
+    engine = getengine()
+    df = get_table(engine, "donation_table")
+    
+    #cleaning for map population
     df['Gift Amount'] = pd.to_numeric(df['Gift Amount'], errors='coerce')
     df['Gift Date'] = pd.to_datetime(df['Gift Date'], errors='coerce')
     df['Zip Code'] = df['Zip Code'].astype(str).str.zfill(5).str[:5]
     df['Regions'] = df['Regions'].fillna("Unknown Region")
     df['Chapters'] = df['Chapters'].fillna("Unknown Chapter")
+    df = df.rename(columns = {'county':'County'})
     return df
 
-donations_df = load_donations()
+donations_df = load_donations(st.session_state.donation_version)
+st.session_state.donation_version = 0
 
 
 # --- 2. FOLIUM CHOROPLETH UTILS ---

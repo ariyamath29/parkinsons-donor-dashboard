@@ -117,7 +117,6 @@ def get_housing_df(fn):
     #cleaning + column reduction
     #S2503_C01_024E - median monthly cost for housing
     
-    #TODO - SEE IF I SHOULD ADD MORE COLUMNS (percentage of income)
     
     hp_df = hp_df.iloc[1:]
     hp_df = hp_df[['GEO_ID', 'NAME', 'S2503_C01_024E']]
@@ -189,5 +188,3 @@ def get_income_df(fn):
 
     
     
-        
-    d

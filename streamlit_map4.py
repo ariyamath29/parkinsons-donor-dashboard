@@ -16,13 +16,33 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import streamlit as st
 import streamlit_map
+from neon_functions import getengine, get_table
+engine = getengine() 
 
+#session states for buttons later on (data reset)
+if "step1_clicked" not in st.session_state:
+    st.session_state.step1_clicked = False
+if "step2_clicked" not in st.session_state:
+    st.session_state.step2_clicked = False
+if "step3_clicked" not in st.session_state:
+    st.session_state.step3_clicked = False
+     
+   
 warnings.filterwarnings("ignore")
 
-# ── Resolve data file relative to this script ──────────────────────────────────
-_HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(_HERE, "valid_donation_us.csv")
-
+#introducing a few variables needed for strategy tab
+ALLOC_COLORS = {
+    "short_term"    : "#4CAF50",  # green  — engage now
+    "long_term"     : "#FF9800",  # orange — build presence
+    "overperforming": "#2196F3",  # blue   — strong community
+    "low_priority"  : "#607D8B",  # grey   — limited potential
+}
+ALLOC_LABELS = {
+    "short_term"    : "Short-Term (engage now)",
+    "long_term"     : "Long-Term (build presence)",
+    "overperforming": "Overperforming (nurture)",
+    "low_priority"  : "Low Priority",
+}
 # ── Page config ────────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="PF Donor Dashboard",
@@ -107,9 +127,53 @@ plt.rcParams.update({
     "font.family":      "sans-serif",
 })
 
-
 ## troubleshooting
+@st.cache_data
+def load_allocation():
+    """
+    Load ZIP / county / state allocation CSVs produced by allocation_geographic.py.
+    Normalises column names to a unified schema used throughout the dashboard:
+      allocation_category, state, county, wealth_pca_0_100, donation_density_per_1k_hh
+    """
+    allocation_by_zip_table = get_table(engine, "allocation_by_zip")
+    #run ranking algo.
+    from allocation_opportunity_rank import ao_main
+    df_zip, df_county, df_state = ao_main(allocation_by_zip_table)
+    
+    return df_zip, df_county, df_state
+    
+    
+    '''
+    # ── Unified rename map (handles both present and absent columns safely) ──
+    def _norm(df, extra=None):
+        remap = {
+            "allocation_type"      : "allocation_category",
+            "state_code"           : "state",
+            "county_name"          : "county",
+            "wealth_score"         : "wealth_pca_0_100",
+            "donations_per_1k_hh"  : "donation_density_per_1k_hh",
+        }
+        if extra:
+            remap.update(extra)
+        df = df.rename(columns={k: v for k, v in remap.items() if k in df.columns})
+        return df
+
+    zip_df    = _norm(zip_df)
+    county_df = _norm(county_df)
+    state_df  = _norm(state_df)
+    '''
+    # Normalise ZIP to 5-digit string
+    zip_df["zip"] = zip_df["zip"].astype(str).str.zfill(5)
+
+    return zip_df, county_df, state_df
+
+
+@st.cache_data
 def load_data():
+    #editing here to connect with neon 
+    
+    #commenting out old data load
+    '''
     if not os.path.exists(DATA_FILE):
         raise FileNotFoundError(
             f"Could not find '{os.path.basename(DATA_FILE)}'.\n"
@@ -118,7 +182,12 @@ def load_data():
 
     # Same loading pattern as PFAnalysis.py
     df = pd.read_csv(DATA_FILE, dtype={"Zip Code": str})
-
+    ''' 
+    
+    #accessing data with neon instead
+    engine = getengine()
+    df = get_table(engine, "donation_table")
+    
     df.columns = (
         df.columns
         .str.lower()
@@ -158,7 +227,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-df_raw = load_data()
 
 tab_a, tab_b, tab_c, tab_d, tab_e = st.tabs(["Interactive Map", "Donation Data", "Donation Strategy", "Update Data", "Export Data"])
 
@@ -174,7 +242,9 @@ with tab_a:
 # ══════════════════════════════════════════════════════════════════════════════
 with tab_b:
     st.header("Data")
-
+    
+    #since it calls every time (not cached) it will update live
+    df_raw = load_data()
     # ── Filters ───────────────────────────────────────────────────────────────
     st.markdown("### Filters")
     fc1, fc2, fc3 = st.columns([2, 2, 3])
@@ -551,6 +621,24 @@ with tab_b:
 with tab_c:
     st.header("Strategy")
     
+        #access the three data tables --> then calculate the rank of each of them 
+        #display the 3 ranked tables
+        #have the ability to search throughout by state in state, county in county, and zip in zip
+    zip_df, county_df, state_df = load_allocation()
+    
+    st.subheader("Zip Codes Ranked")
+    st.dataframe(zip_df)
+    
+    st.subheader("Counties Ranked")
+    st.dataframe(county_df)
+    
+    st.subheader("States Ranked")
+    st.dataframe(state_df)
+        
+        
+        
+        
+    
     
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB D — Updating Data
@@ -559,12 +647,17 @@ with tab_c:
 
 with tab_d:
     #updating data / prompting
-    from neon_functions import getengine
-    engine = getengine()
     
     st.header("Updating Data")
+    st.markdown('### NOTE: It is recommended to backup data immediately after uploading')
     option = st.radio("Choose a Data Source to Update",
-                      ['Donations', 'Moving Day Events', 'Census Wealth Data', 'Data Reset'])
+                      ['Donations', 'Moving Day Events', 'Census Wealth Data', 'Data Backup'])
+    
+    #button 
+    if option != "Data Backup":
+        st.session_state.step1_clicked = False
+        st.session_state.step2_clicked = False
+        st.session_state.step3_clicked = False
     
     if option == "Donations":
         st.subheader("Add New Donations")
@@ -581,7 +674,7 @@ with tab_d:
                 
                 #conversion to correct format (use clean_donation_data.py)
                 #imports
-                from neon_functions import update_donation_table, get_table
+                from neon_functions import update_donation_table
                 #access zipcode table + chapters
                 zip_df = get_table(engine, "all_zipcodes_table")
                 chap_df = get_table(engine, "chapters_regions_table")
@@ -594,15 +687,27 @@ with tab_d:
                 #combine new + existing
                 did_update = update_donation_table(engine, "donation_table", new_df)
                 if did_update:
-                    st.success("Database updated successfully!")
-                    #display the first 10 rows of our wealth dataset
-                    st.markdown('##### Preview of Donation Table in Neon')
-                    dt = "donation_table"
-                    temp_df = pd.read_sql(f"SELECT * FROM {dt} LIMIT 25", engine)
-                    st.dataframe(temp_df)
                     
-                    #TODO
-                    #UPDATE TARGET METRIC
+                    
+                    from allocation_xgboost import xgb_main
+                    from allocation_geographic import ag_main
+                    #update target metric
+                    gap_df = xgb_main()
+                    wt = get_table(engine, "wealth_table")
+                    dt = get_table(engine, "donation_table")
+                    worked = ag_main(gap_df, wt, dt)
+                    if worked:
+                        st.success("Database updated successfully!")
+                        st.session_state.donation_version += 1
+                        #display the first 10 rows of our wealth dataset
+                        st.markdown('##### Preview of Donation Table in Neon')
+                        dt = "donation_table"
+                        temp_df = pd.read_sql(f"SELECT * FROM {dt} LIMIT 25", engine)
+                        st.dataframe(temp_df)
+                    else:
+                        st.error("Problem in updating target metric script")
+                    
+                    
                 else:
                     st.error("Database NOT updated -- check file format")
             else:
@@ -629,14 +734,25 @@ with tab_d:
                 #combine new + existing
                 did_update = update_event_table(engine, "events_table", new_df)
                 if did_update:
-                    st.success("Database updated successfully!")
-                    #display the first 10 rows of our wealth dataset
-                    st.markdown('##### Preview of Events Table in Neon')
-                    et = "events_table"
-                    temp_df = pd.read_sql(f"SELECT * FROM {et} LIMIT 25", engine)
-                    st.dataframe(temp_df)
                     
-                    #TODO --> update target metric
+                    #TODO 
+                    #update target metric
+                    gap_df = xgb_main()
+                    wt = get_table(engine, "wealth_table")
+                    dt = get_table(engine, "donation_table")
+                    worked = ag_main(gap_df, wt, dt)
+                    if worked:
+                    
+                        st.success("Database updated successfully!")
+                        #display the first 10 rows of our wealth dataset
+                        st.markdown('##### Preview of Events Table in Neon')
+                        et = "events_table"
+                        temp_df = pd.read_sql(f"SELECT * FROM {et} LIMIT 25", engine)
+                        st.dataframe(temp_df)
+                    else:
+                        st.error('Problem in updating target metric script, update failed')
+                    
+                    
                 else:
                     st.error("Database NOT updated -- check file format")
             else:
@@ -655,6 +771,8 @@ with tab_d:
         #imports
         from neon_functions import update_wealth_table
         from update_wealth_data import get_edu_df, get_pov_df, get_housing_df, get_income_df
+        #import to update wealth_scores_table
+        from wealth_pca import wp_main
         
         #Link to Google Document + photo
         doc_url = 'https://docs.google.com/document/d/1CkC4BRBXaLmezn4bSRgH4yAzmr82E-ZqJOF1E_VK5RA/edit?usp=sharing'
@@ -681,24 +799,32 @@ with tab_d:
                 hp_df = get_housing_df(housing_file)
                 did_update = update_wealth_table(edu_df, pov_df, hp_df, inc_df, engine)
                 if did_update:
-                    st.success("Database updated successfully!")
+                    
+                    #updating wealth_scores_table in neon by running pca
+                    done = wp_main()
+                    if done:
+                        st.success("Database updated successfully!")
+                    else:
+                        st.error("Failed to update wealth_scores_table")
                     
                     #TODO 
-                    #re-run calculate wealth score metric + add to table
-                    #pulls from calculate_wealth_score.py --> have a loading bar
-                    #gives a success text when done
+                    #update target metric
+                    gap_df = xgb_main()
+                    wt = get_table(engine, "wealth_table")
+                    dt = get_table(engine, "donation_table")
+                    worked = ag_main(gap_df, wt, dt)
+                    if worked:
                     
-                    #prompt rerun of XGboost strategy metric (strategy.py)
-                    #loading screen while running
-                    #add to outreach data table - zip + outreach_score
-                    #save to neon
-                    #give a success prompt when done
                     
-                    #display the first 10 rows of our wealth dataset
-                    st.markdown('##### Preview of Wealth Table in Neon')
-                    wealth_table = "wealth_table"
-                    temp_df = pd.read_sql(f"SELECT * FROM {wealth_table} LIMIT 25", engine)
-                    st.dataframe(temp_df)
+                        #success prompt at the very bottom
+                    
+                        #display the first 10 rows of our wealth dataset
+                        st.markdown('##### Preview of Wealth Table in Neon')
+                        wealth_table = "wealth_table"
+                        temp_df = pd.read_sql(f"SELECT * FROM {wealth_table} LIMIT 25", engine)
+                        st.dataframe(temp_df)
+                    else:
+                        st.error('Problem in updating target metric script, update failed')
                     
                 else:
                     st.error("Database NOT updated - check file format")
@@ -706,15 +832,164 @@ with tab_d:
                 st.error("Please Upload all 4 files before updating.")
         
                    
-    elif option == "Data Reset":
-        #here
-        st.subheader('temp')
+    elif option == "Data Backup":
+        st.subheader('Reseting and Backing Up Data on Neon')
         
-        #option to return to most recent back up
-        #first back up is the version we give it to them with
+        #import all functions from neon_functions
+        from neon_functions import backup_donation_table, backup_wealth_table, backup_events_table, backup_all
+        from neon_functions import donation_backup_diff, events_backup_diff
+        from neon_functions import reset_donation_table, reset_wealth_table, reset_events_table
+        option_2 = st.radio("Choose Action", ["Backing Up Data", "Reseting a Table to Previous Backup"])
         
+        if option_2 != "Reseting a Table to Previous Backup":
+            st.session_state.step1_clicked = False
+            st.session_state.step2_clicked = False
+            st.session_state.step3_clicked = False
+            
+        if option_2 == "Backing Up Data":
+            
+            #donation table
+            st.markdown('### Backup Donation Table')
+            diff = donation_backup_diff(engine)
+            st.write(diff, "more rows in current table")
+            if st.button('DONATION BACKUP'):
+                temp_df = backup_donation_table(engine, "donation_table")
+                st.success("Table Saved")
+                st.markdown('#### Preview of Current Donation Table')
+                st.dataframe(temp_df)
+            
+            #events table
+            st.markdown('### Backup Events Table')
+            diff = events_backup_diff(engine)
+            st.write(diff, "more rows in current table")
+            if st.button('EVENTS BACKUP'):
+                temp_df = backup_events_table(engine, "events_table")
+                st.success("Table Saved")
+                st.markdown('#### Preview of Current Events Table')
+                st.dataframe(temp_df)
+            
+            #wealth table
+            st.markdown('### Backup Wealth Table')
+            if st.button('WEALTH BACKUP'):
+                temp_df = backup_wealth_table(engine, "wealth_table")
+                st.success("Table Saved")
+                st.markdown('#### Preview of Current Wealth Table')
+                st.dataframe(temp_df)
+                
+            #backup all
+            st.markdown('### Backup ALL Tables')
+            st.write('Only perform complete backup if changes have been made to ALL three tables')
+            if st.button('BACKUP ALL TABLES'):
+                don_temp, eve_temp, wea_temp = backup_all(engine)
+                st.success("Tables Successfully Backed Up")
+                st.markdown('#### Donation Table Preview')
+                st.dataframe(don_temp.iloc[:10])
+                
+                st.markdown('#### Wealth Table Preview')
+                st.dataframe(wea_temp.iloc[:10])
+                
+                st.markdown('#### Events Table Preview')
+                st.dataframe(eve_temp.iloc[:10])
         
-        #option to full reset / empty the database (have like 3 warnings here)
+        elif option_2 == "Reseting a Table to Previous Backup":
+            
+            st.markdown('### NOTE: Reseting Table to Previous Backup Will DELETE any unsaved data in tables')
+            st.markdown('#### If there are no backups, will revert to original files from 5/1/2026')
+            
+            #import xgboost gap analysis
+            from allocation_xgboost import xgb_main
+            from allocation_geographic import ag_main
+            
+            #donation reset
+            st.markdown('### Reset Donation Table')
+            diff = donation_backup_diff(engine)
+            st.write(diff, "more rows in current table")
+            #implementing button
+            if "step1_clicked" not in st.session_state:
+                st.session_state.step1_clicked = False
+            if st.button("Reset Donation Table"):
+                st.session_state.step1_clicked = True
+            if st.session_state.step1_clicked:
+                st.warning("Are you sure you would like to reset?")
+                if st.button("RESET DONATION TABLE"):
+                    temp_sub = reset_donation_table(engine, "donations_backup")
+                    
+                   
+                    #update target metric
+                    gap_df = xgb_main()
+                    wt = get_table(engine, "wealth_table")
+                    dt = get_table(engine, "donation_table")
+                    worked = ag_main(gap_df, wt, dt)
+                    if worked:
+                    
+                    
+                    
+                        st.success("Table Reset")
+                        st.dataframe(temp_sub)
+                    else:
+                        st.error('Problem in updating target metric script, update failed')
+                
+            
+            #events reset
+            st.markdown('### Reset Events Table')
+            diff2 = events_backup_diff(engine)
+            st.write(diff2, "more rows in current table")
+            if "step2_clicked" not in st.session_state:
+                st.session_state.step2_clicked = False
+            if st.button("Reset Events Table"):
+                st.session_state.step2_clicked = True
+            if st.session_state.step2_clicked:
+                st.warning("Are you sure you would like to reset?")
+                if st.button("RESET EVENTS TABLE"):
+                    temp_sub = reset_events_table(engine, "events_backup")
+                    #update target metric
+                    gap_df = xgb_main()
+                    wt = get_table(engine, "wealth_table")
+                    dt = get_table(engine, "donation_table")
+                    worked = ag_main(gap_df, wt, dt)
+                    if worked:
+                    
+                    
+                    
+                        st.success("Table Reset")
+                        st.dataframe(temp_sub)
+                    else:
+                        st.error('Problem in updating target metric script, update failed')
+                    
+                    
+                    
+            #wealth reset
+            st.markdown('### Reset Wealth Table')
+            if st.button("Reset Wealth Table"):
+                st.session_state.step3_clicked = True
+            if st.session_state.step3_clicked:
+                st.warning("Are you sure you would like to reset?")
+                if st.button("RESET WEALTH TABLE"):
+                    temp_sub = reset_wealth_table(engine, "wealth_backup")
+                    
+                    #reseting wealth_scores data to a previous version
+                    from wealth_pca import wp_main
+                    done = wp_main()
+                    if done:
+                        
+                        #update target metric
+                        gap_df = xgb_main()
+                        wt = get_table(engine, "wealth_table")
+                        dt = get_table(engine, "donation_table")
+                        worked = ag_main(gap_df, wt, dt)
+                        if worked:
+                        
+                        
+                        
+                            st.success("Table Reset")
+                            st.dataframe(temp_sub)
+                        else:
+                            st.error('Problem in updating target metric script, update failed')
+                        
+                    else:
+                        st.error("Failed to update wealth_scores_table")
+                    
+                    
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB E — Exporting Data
 # ══════════════════════════════════════════════════════════════════════════════
@@ -722,3 +997,51 @@ with tab_d:
 with tab_e:
     #exporting data
     st.header("Exporting Data")
+    
+    #export each table
+    from datetime import datetime
+    from neon_functions import get_table
+    today = datetime.now().strftime("%Y-%m-%d")
+    st.markdown('### Live Tables')
+    #donation
+    don_df = get_table(engine, "donation_table")
+    don_csv = don_df.to_csv(index = False)
+    fn = f"donation_table_{today}.csv"
+    st.download_button(
+        label = "Download Donation CSV",
+        data = don_csv,
+        file_name = fn,
+        mime="text/csv"
+    )
+    #events
+    eve_df = get_table(engine, "events_table")
+    eve_csv = eve_df.to_csv(index = False)
+    fn2 = f"events_table_{today}.csv"
+    st.download_button(
+        label = "Download Events CSV",
+        data = eve_csv,
+        file_name = fn2,
+        mime = "text/csv"
+        )
+      
+    st.markdown('### Table Backups')
+    #donation
+    don2_df = get_table(engine, "donations_backup")
+    don2_csv = don2_df.to_csv(index = False)
+    fn3 = f"donations_backup_{today}.csv"
+    st.download_button(
+        label = "Download Donations Backup CSV",
+        data = don2_csv,
+        file_name = fn3,
+        mime="text/csv"
+    )
+    #events
+    eve2_df = get_table(engine, "events_table")
+    eve2_csv = eve2_df.to_csv(index = False)
+    fn4 = f"events_backup_{today}.csv"
+    st.download_button(
+        label = "Download Events Backup CSV",
+        data = eve_csv,
+        file_name = fn4,
+        mime = "text/csv"
+        )
