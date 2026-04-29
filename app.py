@@ -240,25 +240,111 @@ with tab_a:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB B — Data Analysis
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_b:
-    st.header("Data")
-    
-    #since it calls every time (not cached) it will update live
+with tab_b: 
+    st.header("Data Analysis")
     df_raw = load_data()
-    # ── Filters ───────────────────────────────────────────────────────────────
-    st.markdown("### Filters")
-    fc1, fc2, fc3 = st.columns([2, 2, 3])
+    # ══════════════════════════════════════════════════════════════════════════
+    # ── SMART SEARCH PANEL ────────────────────────────────────────────────────
+    # ══════════════════════════════════════════════════════════════════════════
+    st.markdown("""
+    <div style='background:linear-gradient(135deg,#1a1a2e,#0f3460);
+                border:1px solid rgba(229,57,53,0.35); border-radius:14px;
+                padding:20px 24px 16px 24px; margin-bottom:18px;'>
+      <p style='color:#e53935; font-family:"DM Serif Display",serif;
+                font-size:1.2rem; margin:0 0 4px 0;'>Search & Filter</p>
+      <p style='color:#9e9e9e; font-size:0.8rem; margin:0;'>
+        Filter by any combination of geography, time, and gift size.
+        All charts below update instantly.
+      </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    with fc1:
-        all_years = sorted(df_raw["year"].dropna().unique().astype(int).tolist())
-        sel_years = st.multiselect("Year(s)", options=all_years, default=all_years)
+    # ── Row 1: Geographic search ──────────────────────────────────────────────
+    geo1, geo2, geo3, geo4 = st.columns([2, 2, 2, 2])
 
-    with fc2:
+    with geo1:
         all_states = sorted(df_raw["state"].dropna().unique().tolist())
-        sel_states = st.multiselect("State(s)", options=all_states,
-                                    default=[], placeholder="All states")
+        sel_states = st.multiselect(
+            "State",
+            options=all_states,
+            default=[],
+            placeholder="All states",
+            key="sel_states"
+        )
 
-    with fc3:
+    with geo2:
+        # County options — cascades after state filter if states selected
+        county_pool = df_raw if not sel_states else df_raw[df_raw["state"].isin(sel_states)]
+        all_counties = sorted(county_pool["county"].dropna().unique().tolist()) if "county" in county_pool.columns else []
+        sel_counties = st.multiselect(
+            "County",
+            options=all_counties,
+            default=[],
+            placeholder="All counties",
+            key="sel_counties"
+        )
+
+    with geo3:
+        # City options — cascades after state + county
+        city_pool = county_pool
+        if sel_counties:
+            city_pool = city_pool[city_pool["county"].isin(sel_counties)]
+        all_cities = sorted(city_pool["city"].dropna().unique().tolist()) if "city" in city_pool.columns else []
+        sel_cities = st.multiselect(
+            "City",
+            options=all_cities,
+            default=[],
+            placeholder="All cities",
+            key="sel_cities"
+        )
+
+    with geo4:
+        # ZIP options — cascades after all above
+        zip_pool = city_pool
+        if sel_cities:
+            zip_pool = zip_pool[zip_pool["city"].isin(sel_cities)]
+        all_zips = sorted(zip_pool["zip_code"].dropna().unique().tolist()) if "zip_code" in zip_pool.columns else []
+        sel_zips = st.multiselect(
+            "ZIP Code",
+            options=all_zips,
+            default=[],
+            placeholder="All ZIPs",
+            key="sel_zips"
+        )
+
+    # ── Row 2: Time + Amount ──────────────────────────────────────────────────
+    tf1, tf2, tf3, tf4 = st.columns([2, 2, 2, 3])
+# Year
+    with tf1:
+        all_years = sorted(df_raw["year"].dropna().unique().astype(int).tolist())
+        sel_years = st.multiselect("Year", options=all_years, default=all_years)
+# Month
+    with tf2:
+        month_names = ["January","February","March","April","May","June",
+                       "July","August","September","October","November","December"]
+        all_months  = sorted(df_raw["month"].dropna().unique().astype(int).tolist())
+        sel_months = st.multiselect(
+            "Month",
+            options=all_months,
+            format_func=lambda m: month_names[m-1],
+            default=[],
+            placeholder="All months",
+            key="sel_months"
+        )
+# Donation Tier
+    with tf3:
+        all_tiers = df_raw["donation_tier"].dropna().unique().tolist()
+        tier_order = ["<$100", "$100-500", "$500-1K", "$1K-5K", "$5K-10K", "$10K+"]
+        all_tiers_sorted = [t for t in tier_order if t in all_tiers]
+        sel_tiers = st.multiselect(
+            "Donation Tier",
+            options=all_tiers_sorted,
+            default=[],
+            placeholder="All tiers",
+            key="sel_tiers"
+        )
+#Donation Amt
+    with tf4:
         max_slider = float(df_raw["gift_amount"].quantile(0.995))
         sel_range  = st.slider("Donation Amount ($)",
                                min_value=float(df_raw["gift_amount"].min()),
@@ -266,21 +352,51 @@ with tab_b:
                                value=(float(df_raw["gift_amount"].min()), max_slider),
                                format="$%.0f")
 
-    # Apply filters
+    # ── Apply all filters ─────────────────────────────────────────────────────
     df = df_raw.copy()
     if sel_years:
         df = df[df["year"].isin(sel_years)]
+    if sel_months:
+        df = df[df["month"].isin(sel_months)]
     if sel_states:
         df = df[df["state"].isin(sel_states)]
+    if sel_counties and "county" in df.columns:
+        df = df[df["county"].isin(sel_counties)]
+    if sel_cities and "city" in df.columns:
+        df = df[df["city"].isin(sel_cities)]
+    if sel_zips and "zip_code" in df.columns:
+        df = df[df["zip_code"].isin(sel_zips)]
+    if sel_tiers:
+        df = df[df["donation_tier"].isin(sel_tiers)]
     df = df[(df["gift_amount"] >= sel_range[0]) & (df["gift_amount"] <= sel_range[1])]
 
+    # ── Active filter summary badge ───────────────────────────────────────────
+    active_filters = []
+    if sel_states:   active_filters.append(f"**States:** {', '.join(sel_states[:3])}{'…' if len(sel_states)>3 else ''}")
+    if sel_counties: active_filters.append(f"**Counties:** {', '.join(sel_counties[:3])}{'…' if len(sel_counties)>3 else ''}")
+    if sel_cities:   active_filters.append(f"**Cities:** {', '.join(sel_cities[:3])}{'…' if len(sel_cities)>3 else ''}")
+    if sel_zips:     active_filters.append(f"**ZIPs:** {', '.join(sel_zips[:5])}{'…' if len(sel_zips)>5 else ''}")
+    if sel_months:  active_filters.append(f"**Months:** {', '.join([month_names[m-1] for m in sorted(sel_months)][:3])}{'…' if len(sel_months)>3 else ''}")
+    if sel_tiers:    active_filters.append(f"**Tiers:** {', '.join(sel_tiers)}")
+
+    if active_filters:
+        st.markdown(
+            "<div style='background:rgba(229,57,53,0.12); border:1px solid rgba(229,57,53,0.3);"
+            "border-radius:8px; padding:8px 14px; font-size:0.82rem; color:#e0e0e0; margin-bottom:8px;'>"
+            "Active filters: " + "  ·  ".join(active_filters) +
+            f"  ·  <strong>{len(df):,} records</strong></div>",
+            unsafe_allow_html=True
+        )
+    else:
+        st.caption(f"Showing all {len(df):,} records")
+
     if df.empty:
-        st.warning("No data matches the current filters - try broadening your selection.")
+        st.warning("No data matches the current filters — try broadening your selection.")
         st.stop()
 
     st.divider()
 
-    # ── KPIs ─────────────────────────────────────────────────────────────
+    # ── KPI cards (Update whenever the filters change)
     st.markdown('<p class="section-header">Summary Statistics</p>', unsafe_allow_html=True)
 
     total_raised  = df["gift_amount"].sum()
@@ -300,10 +416,10 @@ with tab_b:
 
     st.divider()
 
-    # ── Time trend ────────────────────────────────────────────────────────────
+    # ── Time trend (Chart)
     st.markdown('<p class="section-header">Donations Over Time</p>', unsafe_allow_html=True)
 
-    # Monthly aggregation — mirrors PFAnalysis.py monthly_trend
+    # Monthly aggregation — 
     monthly = (
         df.groupby("month_ts")["gift_amount"]
         .agg(total_amount="sum", num_donations="count")
@@ -350,25 +466,34 @@ with tab_b:
         plt.close()
 
     with tc2:
-        # Donation tier donut
+        # Donation tier horizontal bar chart — every label clearly readable
         tier_counts = df["donation_tier"].value_counts().sort_index()
-        colors_d = ["#37474f", "#546e7a", "#e53935", "#ef5350", "#ef9a9a", "#4fc3f7"]
+        tier_pcts   = tier_counts / tier_counts.sum() * 100
+        colors_d    = ["#37474f", "#546e7a", "#e53935", "#ef5350", "#ef9a9a", "#4fc3f7"]
+
         fig2, ax2 = plt.subplots(figsize=(4.5, 3.8))
-        wedges, texts, autotexts = ax2.pie(
-            tier_counts, labels=tier_counts.index,
-            autopct="%1.1f%%", startangle=140,
-            colors=colors_d[:len(tier_counts)],
-            pctdistance=0.78,
-            wedgeprops=dict(width=0.55, edgecolor=DARK_BG, linewidth=2)
+        bars = ax2.barh(
+            tier_pcts.index,
+            tier_pcts.values,
+            color=colors_d[:len(tier_pcts)],
+            edgecolor=DARK_BG,
+            linewidth=0.5,
+            height=0.6,
         )
-        for at in autotexts:
-            at.set_fontsize(8)
-            at.set_color(TEXT)
-        for t in texts:
-            t.set_fontsize(8)
-            t.set_color(TEXT)
+        for bar, pct in zip(bars, tier_pcts.values):
+            ax2.text(
+                pct + 0.5,
+                bar.get_y() + bar.get_height() / 2,
+                f"{pct:.1f}%",
+                va="center", ha="left",
+                fontsize=9, color=TEXT
+            )
+        ax2.set_xlabel("% of Gifts")
         ax2.set_title("Donation Tiers", fontsize=11, pad=10)
-        fig2.patch.set_facecolor(DARK_BG)
+        ax2.set_xlim(0, tier_pcts.max() * 1.2)
+        ax2.spines[["top", "right", "left"]].set_visible(False)
+        ax2.grid(axis="x", linewidth=0.4)
+        ax2.tick_params(axis="y", labelsize=9)
         plt.tight_layout()
         st.pyplot(fig2, use_container_width=True)
         plt.close()
@@ -377,9 +502,7 @@ with tab_b:
     st.markdown(f"""
     <div class="insight-box">
       Insight: Peak fundraising month was <strong>{peak_month}</strong>.
-      Median gift (<strong>${median_gift:,.0f}</strong>) is well below the average
-      (<strong>${avg_gift:,.0f}</strong>) — a small number of large donors drive total volume.
-      Repeat donor rate: <strong>{repeat_rate:.1%}</strong>.
+     
     </div>""", unsafe_allow_html=True)
 
     st.divider()
@@ -390,7 +513,6 @@ with tab_b:
     hc1, hc2 = st.columns([3, 1])
     with hc2:
         log_scale = st.toggle("Log scale", value=True)
-        n_bins    = st.slider("Bins", 20, 100, 50)
 
     with hc1:
         clip_data = df["gift_amount"].clip(upper=df["gift_amount"].quantile(0.99))
@@ -398,7 +520,7 @@ with tab_b:
 
         if log_scale:
             log_data = np.log10(clip_data[clip_data > 0])
-            ax3.hist(log_data, bins=n_bins, color=RED,
+            ax3.hist(log_data, bins=50, color=RED,
                      edgecolor=DARK_BG, linewidth=0.4, alpha=0.85)
             tick_vals   = [2, 3, 4, 5, 6, 7]
             valid_ticks = [t for t in tick_vals
@@ -407,7 +529,7 @@ with tab_b:
             ax3.set_xticklabels([f"$10^{t}" for t in valid_ticks])
             ax3.set_xlabel("Gift Amount (log10 scale)")
         else:
-            ax3.hist(clip_data, bins=n_bins, color=RED,
+            ax3.hist(clip_data, bins=50, color=RED,
                      edgecolor=DARK_BG, linewidth=0.4, alpha=0.85)
             ax3.xaxis.set_major_formatter(
                 mticker.FuncFormatter(lambda x, _: f"${x:,.0f}"))
@@ -503,68 +625,87 @@ with tab_b:
             lambda x: f"${x:,.0f}")
         st.dataframe(top_cities, use_container_width=True)
 
+    # Donor map
+#    st.markdown('<p class="section-header">Donor Geography Map</p>', unsafe_allow_html=True)
+  #  map_df = state_summary.reset_index()
+ #   map_df["lat"] = map_df["state"].map(
+ #       lambda s: STATE_COORDS.get(s, (None, None))[0])
+#   map_df["lon"] = map_df["state"].map(
+#        lambda s: STATE_COORDS.get(s, (None, None))[1])
+#    map_df = map_df.dropna(subset=["lat", "lon"])
+#    st.caption("Each point represents a U.S. state.")
+#    st.map(map_df[["lat", "lon"]], zoom=3, use_container_width=True)
 
-
-    st.divider()
-
+#    st.divider()
+#/ Pareto Curve (maybe keep maybe dont)
     # ── Donor concentration (Pareto) — from PFAnalysis.py ────────────────────
-    st.markdown('<p class="section-header">Donor Concentration</p>', unsafe_allow_html=True)
+ #    st.markdown('<p class="section-header">Donor Concentration</p>', unsafe_allow_html=True)
+ #
+ #    donor_summary = df.groupby("constituent_id").agg(
+ #        num_donations=("gift_amount", "count"),
+ #        total_given=("gift_amount", "sum"),
+ #        avg_gift=("gift_amount", "mean")
+ #    ).sort_values("total_given", ascending=False)
+ #
+ #    donor_summary["cumulative_revenue"] = donor_summary["total_given"].cumsum()
+ #    donor_summary["cum_percent"] = (
+ #        donor_summary["cumulative_revenue"] / donor_summary["total_given"].sum()
+ #    )
+ #    donor_summary["donor_rank_pct"] = (
+ #        np.arange(1, len(donor_summary) + 1) / len(donor_summary)
+ #    )
+ #
+ #    dc1, dc2 = st.columns([2, 1])
+ #
+ #    with dc1:
+ #        fig5, ax5 = plt.subplots(figsize=(7, 3.8))
+ #        ax5.plot(donor_summary["donor_rank_pct"] * 100,
+ #                 donor_summary["cum_percent"] * 100,
+ #                 color=RED, linewidth=2)
+ #        ax5.axhline(80, color=ACCENT, linewidth=1,
+ #                    linestyle="--", alpha=0.7, label="80% of revenue")
+ #        ax5.axvline(20, color="#ffd54f", linewidth=1,
+ #                    linestyle="--", alpha=0.7, label="Top 20% of donors")
+ #        ax5.set_xlabel("Cumulative % of Donors")
+ #        ax5.set_ylabel("Cumulative % of Revenue")
+ #        ax5.set_title("Donor Concentration (Pareto Curve)")
+ #        ax5.legend(fontsize=8)
+ #        ax5.grid(linewidth=0.4)
+ #        ax5.spines[["top", "right"]].set_visible(False)
+ #        plt.tight_layout()
+ #        st.pyplot(fig5, use_container_width=True)
+ #        plt.close()
 
-    donor_summary = df.groupby("constituent_id").agg(
-        num_donations=("gift_amount", "count"),
-        total_given=("gift_amount", "sum"),
-        avg_gift=("gift_amount", "mean")
-    ).sort_values("total_given", ascending=False)
-
-    donor_summary["cumulative_revenue"] = donor_summary["total_given"].cumsum()
-    donor_summary["cum_percent"] = (
-        donor_summary["cumulative_revenue"] / donor_summary["total_given"].sum()
-    )
-    donor_summary["donor_rank_pct"] = (
-        np.arange(1, len(donor_summary) + 1) / len(donor_summary)
-    )
-
-    dc1, dc2 = st.columns([2, 1])
-
-    with dc1:
-        fig5, ax5 = plt.subplots(figsize=(7, 3.8))
-        ax5.plot(donor_summary["donor_rank_pct"] * 100,
-                 donor_summary["cum_percent"] * 100,
-                 color=RED, linewidth=2)
-        ax5.axhline(80, color=ACCENT, linewidth=1,
-                    linestyle="--", alpha=0.7, label="80% of revenue")
-        ax5.axvline(20, color="#ffd54f", linewidth=1,
-                    linestyle="--", alpha=0.7, label="Top 20% of donors")
-        ax5.set_xlabel("Cumulative % of Donors")
-        ax5.set_ylabel("Cumulative % of Revenue")
-        ax5.set_title("Donor Concentration (Pareto Curve)")
-        ax5.legend(fontsize=8)
-        ax5.grid(linewidth=0.4)
-        ax5.spines[["top", "right"]].set_visible(False)
-        plt.tight_layout()
-        st.pyplot(fig5, use_container_width=True)
-        plt.close()
-
-    with dc2:
-        top1_rev  = donor_summary[
-            donor_summary["donor_rank_pct"] <= 0.01]["total_given"].sum()
-        top10_rev = donor_summary[
-            donor_summary["donor_rank_pct"] <= 0.10]["total_given"].sum()
-        total_rev = donor_summary["total_given"].sum()
-        st.metric("Top 1% of donors",  f"{top1_rev/total_rev:.1%} of revenue")
-        st.metric("Top 10% of donors", f"{top10_rev/total_rev:.1%} of revenue")
-        st.metric("Repeat donor rate", f"{repeat_rate:.1%}")
-
-    st.divider()
-
+ #    with dc2:
+ #        top1_rev  = donor_summary[
+ #            donor_summary["donor_rank_pct"] <= 0.01]["total_given"].sum()
+      #   top10_rev = donor_summary[
+    #       donor_summary["donor_rank_pct"] <= 0.10]["total_given"].sum()
+     #   total_rev = donor_summary["total_given"].sum()
+     #   st.metric("Top 1% of donors",  f"{top1_rev/total_rev:.1%} of revenue")
+      #  st.metric("Top 10% of donors", f"{top10_rev/total_rev:.1%} of revenue")
+      #  st.metric("Repeat donor rate", f"{repeat_rate:.1%}")
+#
+   # st.divider()
+    #
     # ── Interactive data table ────────────────────────────────────────────────
     st.markdown('<p class="section-header">Explore the Data</p>', unsafe_allow_html=True)
 
-    search_zip = st.text_input("Filter by ZIP (starts with...)",
-                               max_chars=5, placeholder="e.g. 100")
+    ts1, ts2, ts3 = st.columns([2, 2, 2])
+    with ts1:
+        search_zip  = st.text_input("ZIP starts with…", max_chars=5, placeholder="e.g. 100")
+    with ts2:
+        search_city = st.text_input("City contains…", placeholder="e.g. Chicago")
+    with ts3:
+        search_county = st.text_input("County contains…", placeholder="e.g. Cook")
+
     table_df = df.copy()
     if search_zip:
-        table_df = table_df[table_df["zip_code"].str.startswith(search_zip)]
+        table_df = table_df[table_df["zip_code"].str.startswith(search_zip, na=False)]
+    if search_city:
+        table_df = table_df[table_df["city"].str.contains(search_city, case=False, na=False)]
+    if search_county and "county" in table_df.columns:
+        table_df = table_df[table_df["county"].str.contains(search_county, case=False, na=False)]
 
     display_cols = ["constituent_id", "zip_code", "state", "city", "county",
                     "gift_amount", "gift_date", "donation_tier"]
@@ -580,7 +721,7 @@ with tab_b:
     )
     st.caption(f"Showing top 500 rows of {len(table_df):,} filtered records.")
 
-    csv_bytes = df[display_cols].to_csv(index=False).encode("utf-8")
+    csv_bytes = table_df[display_cols].to_csv(index=False).encode("utf-8")
     st.download_button(
         label="Download filtered data as CSV",
         data=csv_bytes,
@@ -590,28 +731,6 @@ with tab_b:
 
     st.divider()
 
-    # ── Key findings ──────────────────────────────────────────────────────────
-    top_state_name = state_summary.index[0]
-    top_state_val  = state_summary.iloc[0]["total_donations"]
-    top_zip_name   = zip_summary.index[0]
-    top_zip_val    = zip_summary.iloc[0]["total_donations"]
-    pct_under500   = (df["gift_amount"] < 500).mean() * 100
-
-    st.markdown(f"""
-    <div class="insight-box">
-      <strong>Key Findings</strong><br><br>
-      <strong>{top_state_name}</strong> leads all states with
-      <strong>${top_state_val/1e6:.1f}M</strong> raised across
-      <strong>{int(state_summary.iloc[0]['num_donations']):,}</strong> gifts.<br>
-      ZIP code <strong>{top_zip_name}</strong> is the top contributing ZIP at
-      <strong>${top_zip_val:,.0f}</strong> total.<br>
-      <strong>{pct_under500:.0f}%</strong> of gifts are under $500 —
-      high-volume, lower-dollar giving forms the backbone of the donor base.<br>
-      The dataset spans <strong>{int(df['year'].min())}–{int(df['year'].max())}</strong>
-      with <strong>{num_gifts:,}</strong> gifts from
-      <strong>{unique_donors:,}</strong> unique donors.
-    </div>
-    """, unsafe_allow_html=True)
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB C — Strategy 
