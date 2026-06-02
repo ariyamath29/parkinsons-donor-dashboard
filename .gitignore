@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+*.egg-info/
+
+# large raw data files not needed at runtime
+pf_raw_data.csv
+valid_donation_us.csv
+valid_donation_us_50states_only.csv
+valid_us_50states_donor_feb25.csv
+clean_dataset_forwealth.csv
+new_wealth_table.csv
+allocation_xgboost_gap.csv
+build_wealth_metric.ipynb
+outputs/

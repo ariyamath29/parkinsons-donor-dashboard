@@ -265,7 +265,7 @@ def show_map():
     st.sidebar.header("1. Choose View Level")
     view_level = st.sidebar.selectbox(
         "Select Map Level:",
-        ["County", "State", "ZIP Code", "Chapter", "Region"]
+        ["State", "County", "Chapter", "Region"]
     )
 
     st.sidebar.header("2. Data Filters")

@@ -15,8 +15,10 @@ import pandas as pd
 import numpy as np
 from update_wealth_data import get_edu_df, get_pov_df, get_housing_df, get_income_df
 
-#connection string
-connection_string = "postgresql://neondb_owner:npg_Z7JzTAO2xCGR@ep-polished-firefly-am4k7m5f.c-5.us-east-1.aws.neon.tech/neondb?sslmode=require"
+#connection string — points to local SQLite demo database
+import os as _os
+_DB_PATH = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "demo_data.db")
+connection_string = f"sqlite:///{_DB_PATH}"
 
 #engine setup
 _engine = None
@@ -169,13 +171,13 @@ def reset_donation_table(engine, backup_name):
 
 
 def donation_backup_diff(engine):
-    curr_length = pd.read_sql('SELECT COUNT(donation_table."State") FROM donation_table', engine).iloc[0,0]
-    back_length = pd.read_sql('SELECT COUNT(donations_backup."State") FROM donations_backup', engine).iloc[0,0]
+    curr_length = pd.read_sql('SELECT COUNT(*) FROM donation_table',   engine).iloc[0,0]
+    back_length = pd.read_sql('SELECT COUNT(*) FROM donations_backup', engine).iloc[0,0]
     return back_length - curr_length
 
 def events_backup_diff(engine):
-    curr_length = pd.read_sql('SELECT COUNT(events_table."Event") FROM events_table', engine).iloc[0,0]
-    back_length = pd.read_sql('SELECT COUNT(events_backup."Event") FROM events_backup', engine).iloc[0,0]
+    curr_length = pd.read_sql('SELECT COUNT(*) FROM events_table',  engine).iloc[0,0]
+    back_length = pd.read_sql('SELECT COUNT(*) FROM events_backup', engine).iloc[0,0]
     return back_length - curr_length
 
 def prep_df_for_analysis_tab(engine):

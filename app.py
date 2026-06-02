@@ -217,6 +217,15 @@ def load_data():
 # APP
 # ══════════════════════════════════════════════════════════════════════════════
 st.markdown("""
+<div style='background:rgba(255,193,7,0.15); border:1px solid rgba(255,193,7,0.6);
+            border-radius:8px; padding:10px 18px; margin-bottom:12px;
+            color:#ffd54f; font-size:0.85rem; letter-spacing:0.04em;'>
+  ⚠️  <strong>DEMO MODE</strong> — All data displayed is randomly generated dummy data
+  for demonstration purposes only. No real donor information is shown.
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
 <div style='padding: 2rem 0 1rem 0;'>
   <h1 style='font-family:"DM Serif Display",serif; color:#f5f5f5; font-size:2.4rem; margin:0;'>
     Parkinson's Foundation

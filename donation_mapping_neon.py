@@ -14,8 +14,10 @@ from sqlalchemy import text
 import pandas as pd
 
 
-#connection string
-connection_string = "postgresql://neondb_owner:npg_Z7JzTAO2xCGR@ep-polished-firefly-am4k7m5f.c-5.us-east-1.aws.neon.tech/neondb?sslmode=require"
+#connection string — local SQLite demo database
+import os as _os
+_DB_PATH = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "demo_data.db")
+connection_string = f"sqlite:///{_DB_PATH}"
 
 #engine connect
 engine = create_engine(connection_string)
@@ -35,7 +37,8 @@ print(existing_wealth_df)
 '''
 
 #now creating dataframe for chapters + regions
-chap_df = pd.read_csv('/Users/emersonfrost/Desktop/bkind/state_chapter_region.csv')
+_csv_path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'state_chapter_region.csv')
+chap_df = pd.read_csv(_csv_path)
 chap_df.to_sql("chapters_regions_table", engine, if_exists = 'replace', index = False)
 
 '''
